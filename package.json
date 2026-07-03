@@ -1,0 +1,25 @@
+{
+  "name": "topmostgadgets",
+  "version": "0.1.0",
+  "description": "SEO-first gadget, electronics & home-appliance discovery site — honest Top 10 lists, comparisons and buying guides for India.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "validate-seo": "node --experimental-strip-types scripts/validate-seo.ts",
+    "qa": "npm run check && npm run build && npm run validate-seo"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.3",
+    "@tailwindcss/vite": "^4.3.2",
+    "astro": "^7.0.6",
+    "tailwindcss": "^4.3.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.9",
+    "typescript": "^6.0.3"
+  }
+}

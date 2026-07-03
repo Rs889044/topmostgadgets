@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens — light, airy, commerce-grade (see PROJECT-BRIEF.md · UI/UX).
+ * Placeholder values; finalized with the visual pass in Phase 1.
+ */
+@theme {
+  /* Single strong accent on a near-white canvas */
+  --color-accent: oklch(0.55 0.19 255);
+  --color-accent-strong: oklch(0.47 0.21 255);
+  --color-canvas: oklch(0.985 0.002 250);
+  --color-ink: oklch(0.25 0.01 250);
+  --color-ink-muted: oklch(0.5 0.015 250);
+
+  --radius-card: 0.75rem;
+  --shadow-card: 0 1px 3px oklch(0 0 0 / 0.06), 0 4px 16px oklch(0 0 0 / 0.05);
+}
