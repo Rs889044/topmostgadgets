@@ -24,10 +24,26 @@ One product = one JSON file in `src/content/products/`, validated by Zod at buil
   priceBand: PriceBandSlug,        // editorial classification, NOT a price claim
   useCases: UseCaseSlug[],         // gaming | students | office | family | travel | creators
   features: FeatureSlug[],         // per-category feature tags (5g, amoled, inverter, …)
-  retailers: { amazon?: string, flipkart?: string, croma?: string },  // plain product URLs
+  retailers?: { amazon?: string, flipkart?: string, croma?: string }, // plain product URLs
   faq?: { q: string, a: string }[],
 }
 ```
+
+### Amendments (2026-07-04, Phase 2 implementation)
+
+- **`retailers` is optional.** Exact product URLs must be hand-verified in a browser;
+  until then, buy buttons fall back to honest retailer **search URLs** built from the
+  product name (affiliate tags attach to search URLs the same way). Replacing search
+  URLs with verified product URLs is part of the refresh rota.
+- **`image` is optional during catalog build-out.** Cards and product pages render a
+  reserved-space placeholder (CLS 0) until a manufacturer press image is sourced with
+  `imageSource` provenance. An image-sourcing pass is scheduled before Phase 5 content.
+- **Verification pass required before lists go public** (Phase 5 gate): every product's
+  spec rows and priceBand were seeded from spec-sheet research and must be re-verified
+  against the manufacturer's current India page (web check); bands drift with street
+  prices — re-classify where needed and bump `lastUpdated` on real changes.
+- The implemented Zod schema lives in `src/content.config.ts`; taxonomy (categories,
+  bands, use cases, features, brands) in `src/lib/taxonomy.ts`. File name = slug.
 
 ## Taxonomy (lib/taxonomy.ts — single source of truth)
 

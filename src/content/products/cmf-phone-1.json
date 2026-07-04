@@ -1,0 +1,37 @@
+{
+  "name": "CMF Phone 1",
+  "category": "mobiles",
+  "brand": "cmf",
+  "modelYear": 2024,
+  "status": "current",
+  "lastUpdated": "2026-07-04",
+  "specs": {
+    "Display": "6.67-inch AMOLED, 120Hz refresh rate",
+    "Processor": "MediaTek Dimensity 7300",
+    "RAM / Storage": "6GB/8GB with 128GB/256GB",
+    "Rear camera": "50MP main + 2MP depth",
+    "Front camera": "16MP",
+    "Battery": "5,000mAh",
+    "Charging": "33W fast charging (no charger in box)",
+    "Design": "Swappable back covers with accessory mounting point"
+  },
+  "keySpecChips": ["Dimensity 7300", "AMOLED 120Hz", "Swappable covers"],
+  "pros": [
+    "Dimensity 7300 is the strongest performer at its launch price",
+    "Clean, fluid Nothing OS with useful customisation",
+    "Unique swappable covers and accessory ecosystem",
+    "Quality AMOLED panel"
+  ],
+  "cons": [
+    "No NFC",
+    "No charger in the box",
+    "Single usable rear camera — no ultrawide",
+    "No official IP rating beyond splash basics"
+  ],
+  "whoFor": "Value hunters who want the best performance-per-rupee and a phone that looks like nothing else in class.",
+  "whoNot": "Anyone who uses NFC payments or wants a versatile camera system — both are missing here.",
+  "editorialScore": 7.7,
+  "priceBand": "under-20000",
+  "useCases": ["students", "gaming"],
+  "features": ["5g", "amoled", "120hz"]
+}

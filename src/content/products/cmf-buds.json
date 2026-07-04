@@ -1,0 +1,33 @@
+{
+  "name": "CMF Buds",
+  "category": "earbuds",
+  "brand": "cmf",
+  "modelYear": 2024,
+  "status": "current",
+  "lastUpdated": "2026-07-04",
+  "specs": {
+    "ANC": "Active Noise Cancellation up to 42dB",
+    "Playback": "Up to 35 hours total with the case",
+    "Mics": "AI-backed clear-call noise reduction",
+    "Bluetooth": "5.3 with Google Fast Pair and Microsoft Swift Pair",
+    "Charging": "USB Type-C"
+  },
+  "keySpecChips": ["42dB ANC", "35h total playback", "Fast Pair"],
+  "pros": [
+    "Strong 42dB ANC in a distinctive, well-built design",
+    "Nothing X app support with useful EQ control",
+    "Clean, lively tuning out of the box",
+    "Quality feel that belies the price"
+  ],
+  "cons": [
+    "Total battery trails the band's 40-hour leaders",
+    "No wireless charging",
+    "Case's round shape divides opinion for pockets"
+  ],
+  "whoFor": "Design-conscious buyers who want strong ANC, good app support and a case that doesn't look like everyone else's.",
+  "whoNot": "Battery maximalists — rivals in this band squeeze out several more hours overall.",
+  "editorialScore": 7.6,
+  "priceBand": "under-3000",
+  "useCases": ["students", "office"],
+  "features": ["anc", "enc-mic"]
+}

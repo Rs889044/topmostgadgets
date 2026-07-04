@@ -1,0 +1,34 @@
+{
+  "name": "boAt Airdopes 141",
+  "category": "earbuds",
+  "brand": "boat",
+  "modelYear": 2021,
+  "status": "current",
+  "lastUpdated": "2026-07-04",
+  "specs": {
+    "Drivers": "8mm dynamic drivers",
+    "Playback": "Up to 42 hours total with the case",
+    "Mics": "Quad mics with ENx noise cancellation for calls",
+    "Low latency": "Beast mode for gaming",
+    "Water resistance": "IPX4",
+    "Charging": "USB Type-C, fast charge support"
+  },
+  "keySpecChips": ["42h total playback", "Quad ENx mics", "IPX4"],
+  "pros": [
+    "Outstanding total battery life for the price",
+    "Comfortable, lightweight fit",
+    "Gaming low-latency mode actually helps casual play",
+    "Proven, widely-serviced bestseller"
+  ],
+  "cons": [
+    "Bass-heavy tuning muddies details for some tracks",
+    "Call quality is average in noisy outdoor settings",
+    "No app support or EQ customisation"
+  ],
+  "whoFor": "First-time TWS buyers who want long battery life and a dependable fit at the lowest sensible price.",
+  "whoNot": "Detail-focused listeners — the bass-forward tuning isn't for balanced-audio fans.",
+  "editorialScore": 7.2,
+  "priceBand": "under-2000",
+  "useCases": ["students"],
+  "features": ["enc-mic", "low-latency"]
+}

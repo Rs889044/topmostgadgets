@@ -1,0 +1,33 @@
+{
+  "name": "Noise Buds VS104",
+  "category": "earbuds",
+  "brand": "noise",
+  "modelYear": 2022,
+  "status": "current",
+  "lastUpdated": "2026-07-04",
+  "specs": {
+    "Drivers": "13mm dynamic drivers",
+    "Playback": "Up to 45 hours total with the case",
+    "Charging": "USB Type-C with Instacharge fast charging",
+    "Low latency": "Up to 50ms gaming mode",
+    "Water resistance": "IPX5"
+  },
+  "keySpecChips": ["45h total playback", "13mm drivers", "IPX5"],
+  "pros": [
+    "Huge 45-hour combined battery life",
+    "Big 13mm drivers deliver a full, warm sound",
+    "Quick top-ups with Instacharge",
+    "Better sweat resistance (IPX5) than most rivals at this price"
+  ],
+  "cons": [
+    "Treble can sound soft next to brighter-tuned rivals",
+    "Case feels plasticky",
+    "Mic performance is ordinary on busy streets"
+  ],
+  "whoFor": "Budget buyers who want maximum battery and a warm, easy sound for music and classes.",
+  "whoNot": "Call-heavy users — mid-range buds with better ENC handle noisy environments more cleanly.",
+  "editorialScore": 7.0,
+  "priceBand": "under-2000",
+  "useCases": ["students"],
+  "features": ["low-latency"]
+}

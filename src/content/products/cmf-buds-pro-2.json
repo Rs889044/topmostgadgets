@@ -1,0 +1,34 @@
+{
+  "name": "CMF Buds Pro 2",
+  "category": "earbuds",
+  "brand": "cmf",
+  "modelYear": 2024,
+  "status": "current",
+  "lastUpdated": "2026-07-04",
+  "specs": {
+    "ANC": "Active Noise Cancellation up to 50dB",
+    "Drivers": "Dual drivers — 11mm bass + 6mm tweeter",
+    "Codec": "LDAC hi-res audio support",
+    "Playback": "Up to 43 hours total with the case",
+    "Case": "Smart Dial rotating control on the case",
+    "Bluetooth": "5.3, dual-device connection"
+  },
+  "keySpecChips": ["Dual drivers + LDAC", "50dB ANC", "Smart Dial case"],
+  "pros": [
+    "Dual-driver setup with LDAC — the most audio hardware in this band",
+    "Strong 50dB ANC",
+    "Smart Dial case control is genuinely handy for volume",
+    "43-hour combined battery with multipoint pairing"
+  ],
+  "cons": [
+    "Treble can get sharp at high volume with LDAC",
+    "ANC dips slightly against strong wind",
+    "Fit runs slightly large for small ears"
+  ],
+  "whoFor": "Feature maximalists under ₹5,000 — dual drivers, LDAC, deep ANC and a clever case in one package.",
+  "whoNot": "Small-eared or fit-sensitive buyers; try-in-store rivals with smaller shells may suit better.",
+  "editorialScore": 8.1,
+  "priceBand": "under-5000",
+  "useCases": ["travel", "creators"],
+  "features": ["anc", "ldac", "multipoint"]
+}

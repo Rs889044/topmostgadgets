@@ -1,0 +1,34 @@
+{
+  "name": "realme Buds T110",
+  "category": "earbuds",
+  "brand": "realme",
+  "modelYear": 2024,
+  "status": "current",
+  "lastUpdated": "2026-07-04",
+  "specs": {
+    "Playback": "Up to 38 hours total with the case",
+    "Mics": "AI ENC for clearer calls",
+    "Bluetooth": "5.4",
+    "Low latency": "Up to 45ms gaming mode",
+    "Water resistance": "IPX5",
+    "Charging": "USB Type-C"
+  },
+  "keySpecChips": ["38h total playback", "AI ENC calls", "IPX5"],
+  "pros": [
+    "Strong 38-hour combined battery",
+    "AI ENC keeps calls usable outdoors — rare at this price",
+    "Punchy tuning that suits Bollywood and pop",
+    "realme Link app support with EQ presets"
+  ],
+  "cons": [
+    "Bass can overpower vocals at high volume",
+    "Case hinge feels lightweight",
+    "No ANC"
+  ],
+  "whoFor": "Budget buyers who take lots of calls and want app-tweakable sound with all-week battery.",
+  "whoNot": "Noise-sensitive commuters — no ANC; the Redmi Buds 5A serves them better at this price.",
+  "editorialScore": 7.1,
+  "priceBand": "under-2000",
+  "useCases": ["students", "office"],
+  "features": ["enc-mic", "low-latency"]
+}

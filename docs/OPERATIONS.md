@@ -7,8 +7,9 @@ and **Claude** (everything in the repo). Keep this split current.
 
 - [ ] Purchase **topmostgadgets.com** (registrar of choice; Cloudflare Registrar
       pairs well with Pages)
-- [ ] Set up mailbox/forwarding for **hello@topmostgadgets.com** (published on
-      /contact and /privacy-policy) once the domain exists
+- [ ] Set up mailbox/forwarding for **hello@topmostgadgets.com** once the domain
+      exists, then tell Claude to swap `CONTACT_EMAIL` in `src/lib/site.ts`
+      (currently the interim address r2s889044@gmail.com, confirmed 2026-07-04)
 - [x] Create GitHub repo + push access — done 2026-07-04: github.com/Rs889044/topmostgadgets
 - [ ] Cloudflare Pages project → connect GitHub repo
       (build: `npm run build`, output: `dist`, Node 22 via `.nvmrc`)

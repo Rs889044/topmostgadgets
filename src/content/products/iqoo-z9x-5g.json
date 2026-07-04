@@ -1,0 +1,36 @@
+{
+  "name": "iQOO Z9x 5G",
+  "category": "mobiles",
+  "brand": "iqoo",
+  "modelYear": 2024,
+  "status": "current",
+  "lastUpdated": "2026-07-04",
+  "specs": {
+    "Display": "6.72-inch LCD, 120Hz refresh rate",
+    "Processor": "Snapdragon 6 Gen 1",
+    "RAM / Storage": "4GB/6GB/8GB with 128GB",
+    "Rear camera": "50MP main + 2MP depth",
+    "Front camera": "8MP",
+    "Battery": "6,000mAh",
+    "Charging": "44W fast charging",
+    "Rating": "IP64 dust and splash resistant"
+  },
+  "keySpecChips": ["6000mAh", "44W charging", "120Hz"],
+  "pros": [
+    "Big 6,000mAh battery with fast 44W top-ups",
+    "Smooth everyday and light-gaming performance",
+    "Funtouch OS gaming additions (4D vibration, frame priority)",
+    "IP64 resistance adds peace of mind"
+  ],
+  "cons": [
+    "LCD, not AMOLED",
+    "Cameras are serviceable rather than standout",
+    "Some preinstalled apps out of the box"
+  ],
+  "whoFor": "Budget buyers who game casually and want endurance — BGMI-at-medium-settings plus two-day battery life.",
+  "whoNot": "Camera-first buyers; the 50MP shooter is fine in daylight but rivals do more with night shots.",
+  "editorialScore": 7.3,
+  "priceBand": "under-15000",
+  "useCases": ["students", "gaming"],
+  "features": ["5g", "6000mah", "120hz"]
+}

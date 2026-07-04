@@ -1,0 +1,35 @@
+{
+  "name": "iQOO Z10 5G",
+  "category": "mobiles",
+  "brand": "iqoo",
+  "modelYear": 2025,
+  "status": "current",
+  "lastUpdated": "2026-07-04",
+  "specs": {
+    "Display": "6.77-inch quad-curved AMOLED, 120Hz refresh rate",
+    "Processor": "Snapdragon 7s Gen 3",
+    "RAM / Storage": "8GB/12GB with 128GB/256GB",
+    "Rear camera": "50MP Sony IMX882 main with OIS + 2MP depth",
+    "Front camera": "32MP",
+    "Battery": "7,300mAh",
+    "Charging": "90W FlashCharge"
+  },
+  "keySpecChips": ["7300mAh", "90W charging", "Curved AMOLED"],
+  "pros": [
+    "Enormous 7,300mAh battery in a surprisingly slim body — genuine multi-day use",
+    "90W charging refills that huge cell fast",
+    "Curved AMOLED looks and feels premium",
+    "OIS main camera performs well for the class"
+  ],
+  "cons": [
+    "2MP depth sensor instead of an ultrawide",
+    "Funtouch OS preinstalls more apps than we'd like",
+    "Curved edges pick up accidental touches for some grips"
+  ],
+  "whoFor": "Battery obsessives — travellers and heavy users who want the biggest cell in class without a brick-like body.",
+  "whoNot": "Camera-versatility seekers; there's no ultrawide, and rivals offer more complete camera systems.",
+  "editorialScore": 7.9,
+  "priceBand": "under-30000",
+  "useCases": ["travel", "gaming"],
+  "features": ["5g", "amoled", "120hz", "ois", "6000mah"]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "Redmi Buds 5A",
+  "category": "earbuds",
+  "brand": "redmi",
+  "modelYear": 2024,
+  "status": "current",
+  "lastUpdated": "2026-07-04",
+  "specs": {
+    "ANC": "Active Noise Cancellation up to 25dB",
+    "Playback": "Up to 30 hours total with the case",
+    "Bluetooth": "5.4 with Google Fast Pair",
+    "Low latency": "Gaming mode",
+    "Charging": "USB Type-C"
+  },
+  "keySpecChips": ["25dB ANC", "30h total playback", "Fast Pair"],
+  "pros": [
+    "Genuine ANC at a price where rivals offer none",
+    "Google Fast Pair makes Android setup instant",
+    "Balanced, pleasant default tuning",
+    "Compact, pocketable case"
+  ],
+  "cons": [
+    "25dB ANC takes the edge off noise rather than silencing it",
+    "Total battery is mid-pack for the class",
+    "No wear detection"
+  ],
+  "whoFor": "Commuters on a tight budget — the only credible ANC pick under ₹1,500 from a major brand.",
+  "whoNot": "Battery-first buyers; several same-price rivals run 10+ hours longer overall.",
+  "editorialScore": 7.4,
+  "priceBand": "under-2000",
+  "useCases": ["students", "travel"],
+  "features": ["anc", "low-latency"]
+}

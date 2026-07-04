@@ -1,0 +1,36 @@
+{
+  "name": "Redmi Note 14 5G",
+  "category": "mobiles",
+  "brand": "redmi",
+  "modelYear": 2025,
+  "status": "current",
+  "lastUpdated": "2026-07-04",
+  "specs": {
+    "Display": "6.67-inch AMOLED, 120Hz refresh rate",
+    "Processor": "MediaTek Dimensity 7025 Ultra",
+    "RAM / Storage": "6GB/8GB with 128GB/256GB",
+    "Rear camera": "50MP Sony LYT-600 main with OIS + 8MP ultrawide + 2MP macro",
+    "Front camera": "20MP",
+    "Battery": "5,500mAh",
+    "Charging": "45W fast charging",
+    "Rating": "IP64 dust and splash resistant"
+  },
+  "keySpecChips": ["50MP OIS", "AMOLED 120Hz", "5500mAh"],
+  "pros": [
+    "OIS-stabilised Sony sensor takes reliably sharp photos, day and night",
+    "Vivid AMOLED panel with slim bezels",
+    "Bigger 5,500mAh battery than its predecessor",
+    "IP64 splash resistance"
+  ],
+  "cons": [
+    "Dimensity 7025 Ultra is a mild upgrade — gamers get more elsewhere",
+    "Ships with promotional apps preinstalled",
+    "No 4K video recording"
+  ],
+  "whoFor": "Camera-focused buyers under ₹20,000 who want OIS, a great screen and all-day battery in a polished package.",
+  "whoNot": "Performance chasers — a phone with a stronger chipset suits heavy gaming better at this price.",
+  "editorialScore": 7.9,
+  "priceBand": "under-20000",
+  "useCases": ["students", "family"],
+  "features": ["5g", "amoled", "120hz", "ois"]
+}

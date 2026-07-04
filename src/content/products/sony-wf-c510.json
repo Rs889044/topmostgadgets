@@ -1,0 +1,34 @@
+{
+  "name": "Sony WF-C510",
+  "category": "earbuds",
+  "brand": "sony",
+  "modelYear": 2024,
+  "status": "current",
+  "lastUpdated": "2026-07-04",
+  "specs": {
+    "Playback": "Up to 22 hours total with the case",
+    "Ambient mode": "Ambient Sound with adjustable levels (no ANC)",
+    "Multipoint": "Connects to two devices at once",
+    "Sound processing": "Sony DSEE audio upscaling, EQ via Sound Connect app",
+    "Water resistance": "IPX4",
+    "Design": "One of the smallest, lightest cases in class"
+  },
+  "keySpecChips": ["Sony signature sound", "Multipoint", "Tiny case"],
+  "pros": [
+    "Best-in-band sound quality — clear, natural and detailed",
+    "Multipoint at a price where it's rare",
+    "Genuinely pocketable case and feather-light buds",
+    "Deep EQ control in Sony's app"
+  ],
+  "cons": [
+    "No ANC — only passive isolation plus ambient mode",
+    "22-hour total battery is modest",
+    "No wireless charging"
+  ],
+  "whoFor": "Sound-quality-first listeners who'd trade ANC for the most refined audio under ₹5,000.",
+  "whoNot": "Commuters who need silence on trains and flights — ANC rivals isolate far better.",
+  "editorialScore": 7.8,
+  "priceBand": "under-5000",
+  "useCases": ["office", "creators"],
+  "features": ["multipoint"]
+}

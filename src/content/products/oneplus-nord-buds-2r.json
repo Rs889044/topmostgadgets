@@ -1,0 +1,33 @@
+{
+  "name": "OnePlus Nord Buds 2r",
+  "category": "earbuds",
+  "brand": "oneplus",
+  "modelYear": 2023,
+  "status": "current",
+  "lastUpdated": "2026-07-04",
+  "specs": {
+    "Drivers": "12.4mm dynamic drivers",
+    "Playback": "Up to 38 hours total with the case",
+    "Bluetooth": "5.3, dual-device connection",
+    "Water resistance": "IP55",
+    "Charging": "USB Type-C"
+  },
+  "keySpecChips": ["12.4mm drivers", "38h total playback", "IP55"],
+  "pros": [
+    "Big 12.4mm drivers with a clean, bass-forward OnePlus tuning",
+    "38-hour combined battery",
+    "IP55 handles sweat and light rain easily",
+    "Reliable connection and low-fuss pairing with OnePlus phones"
+  ],
+  "cons": [
+    "No ANC",
+    "Case is chunky for small pockets",
+    "Touch controls are basic"
+  ],
+  "whoFor": "OnePlus/Android users who want dependable sound and battery without paying for ANC.",
+  "whoNot": "Frequent metro commuters — same-band rivals with real ANC cut noise dramatically better.",
+  "editorialScore": 7.3,
+  "priceBand": "under-3000",
+  "useCases": ["students", "office"],
+  "features": ["low-latency"]
+}

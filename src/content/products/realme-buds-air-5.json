@@ -1,0 +1,33 @@
+{
+  "name": "realme Buds Air 5",
+  "category": "earbuds",
+  "brand": "realme",
+  "modelYear": 2023,
+  "status": "current",
+  "lastUpdated": "2026-07-04",
+  "specs": {
+    "ANC": "Active Noise Cancellation up to 50dB",
+    "Drivers": "12.4mm dynamic drivers",
+    "Playback": "Up to 38 hours total with the case",
+    "Water resistance": "IPX5",
+    "Charging": "USB Type-C fast charge"
+  },
+  "keySpecChips": ["50dB ANC", "12.4mm drivers", "38h total playback"],
+  "pros": [
+    "50dB-class ANC — near-premium silencing at a budget price",
+    "Full-bodied sound from large drivers",
+    "Fast charge delivers hours of playback in minutes",
+    "Comprehensive realme Link app controls"
+  ],
+  "cons": [
+    "Default tuning is bass-heavy until you EQ it",
+    "Wind noise affects calls",
+    "Case scuffs easily"
+  ],
+  "whoFor": "Noise-averse commuters who want the deepest ANC available around ₹3,000.",
+  "whoNot": "Neutral-sound listeners unwilling to spend time with the equaliser.",
+  "editorialScore": 7.7,
+  "priceBand": "under-3000",
+  "useCases": ["travel", "office"],
+  "features": ["anc"]
+}

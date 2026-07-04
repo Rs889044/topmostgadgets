@@ -1,0 +1,36 @@
+{
+  "name": "Motorola Moto G64 5G",
+  "category": "mobiles",
+  "brand": "motorola",
+  "modelYear": 2024,
+  "status": "current",
+  "lastUpdated": "2026-07-04",
+  "specs": {
+    "Display": "6.5-inch LCD, 120Hz refresh rate",
+    "Processor": "MediaTek Dimensity 7025",
+    "RAM / Storage": "8GB/12GB with 128GB/256GB, expandable via microSD",
+    "Rear camera": "50MP main with OIS + 8MP ultrawide",
+    "Front camera": "16MP",
+    "Battery": "6,000mAh",
+    "Charging": "33W TurboPower",
+    "Software": "Near-stock Android (Hello UI)"
+  },
+  "keySpecChips": ["6000mAh", "50MP OIS", "Clean Android"],
+  "pros": [
+    "Clean, bloat-light Android experience",
+    "OIS on the main camera is rare at this price and helps low-light shots",
+    "6,000mAh battery with dependable two-day use",
+    "Expandable storage plus a healthy 8GB base RAM"
+  ],
+  "cons": [
+    "LCD panel instead of AMOLED",
+    "Design is plain next to flashier rivals",
+    "33W charging is slower than some competitors"
+  ],
+  "whoFor": "Buyers who value clean software, a stabilised camera and big battery over display flash — great family and first-phone pick.",
+  "whoNot": "Display-quality seekers; the LCD is decent but AMOLED rivals pop more for movies and photos.",
+  "editorialScore": 7.7,
+  "priceBand": "under-15000",
+  "useCases": ["family", "students"],
+  "features": ["5g", "6000mah", "120hz", "ois"]
+}

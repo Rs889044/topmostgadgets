@@ -1,0 +1,37 @@
+{
+  "name": "Motorola Moto G85 5G",
+  "category": "mobiles",
+  "brand": "motorola",
+  "modelYear": 2024,
+  "status": "current",
+  "lastUpdated": "2026-07-04",
+  "specs": {
+    "Display": "6.67-inch curved pOLED, 120Hz refresh rate",
+    "Processor": "Snapdragon 6s Gen 3",
+    "RAM / Storage": "8GB/12GB with 128GB/256GB",
+    "Rear camera": "50MP Sony LYT-600 main with OIS + 8MP ultrawide",
+    "Front camera": "32MP",
+    "Battery": "5,000mAh",
+    "Charging": "33W TurboPower",
+    "Software": "Near-stock Android (Hello UI)",
+    "Rating": "IP52 splash resistant"
+  },
+  "keySpecChips": ["Curved pOLED", "50MP OIS", "Clean Android"],
+  "pros": [
+    "Gorgeous curved pOLED display — feels a class above its price",
+    "Clean Android with minimal bloat",
+    "OIS main camera and a sharp 32MP selfie shooter",
+    "Slim, premium design with vegan-leather finishes"
+  ],
+  "cons": [
+    "Snapdragon 6s Gen 3 trails rivals on raw performance",
+    "No charger-beating fast charging — 33W is mid-pack",
+    "Curved glass is more fragile and pickier for screen guards"
+  ],
+  "whoFor": "Design-and-display lovers who want a premium look, clean software and a dependable OIS camera under ₹20,000.",
+  "whoNot": "Gamers — the chipset is the weakest link; performance-focused rivals run heavy titles smoother.",
+  "editorialScore": 7.8,
+  "priceBand": "under-20000",
+  "useCases": ["office", "students"],
+  "features": ["5g", "amoled", "120hz", "ois"]
+}

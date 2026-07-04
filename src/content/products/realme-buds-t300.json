@@ -1,0 +1,34 @@
+{
+  "name": "realme Buds T300",
+  "category": "earbuds",
+  "brand": "realme",
+  "modelYear": 2023,
+  "status": "current",
+  "lastUpdated": "2026-07-04",
+  "specs": {
+    "ANC": "Active Noise Cancellation up to 30dB",
+    "Drivers": "12.4mm dynamic drivers",
+    "Playback": "Up to 40 hours total with the case",
+    "Spatial audio": "360° spatial audio effect",
+    "Water resistance": "IP55",
+    "Charging": "USB Type-C fast charge"
+  },
+  "keySpecChips": ["30dB ANC", "40h total playback", "Spatial audio"],
+  "pros": [
+    "Well-rounded package: ANC, spatial audio, IP55 and 40-hour battery",
+    "Comfortable lightweight fit for long sessions",
+    "Fast charging adds hours in minutes",
+    "Balanced tuning with adjustable EQ in the realme Link app"
+  ],
+  "cons": [
+    "30dB ANC is moderate — trims noise rather than erasing it",
+    "Spatial audio is a fun effect, not a precision feature",
+    "Average call clarity in traffic"
+  ],
+  "whoFor": "Value seekers who want the most complete feature set under ₹2,500 for music, classes and workouts.",
+  "whoNot": "Buyers whose only priority is maximum ANC strength — the Redmi Buds 5 cancels more.",
+  "editorialScore": 7.5,
+  "priceBand": "under-3000",
+  "useCases": ["students", "travel"],
+  "features": ["anc", "low-latency"]
+}

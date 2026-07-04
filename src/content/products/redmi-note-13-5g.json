@@ -1,0 +1,36 @@
+{
+  "name": "Redmi Note 13 5G",
+  "category": "mobiles",
+  "brand": "redmi",
+  "modelYear": 2024,
+  "status": "current",
+  "lastUpdated": "2026-07-04",
+  "specs": {
+    "Display": "6.67-inch AMOLED, 120Hz refresh rate",
+    "Processor": "MediaTek Dimensity 6080",
+    "RAM / Storage": "6GB/8GB/12GB with 128GB/256GB",
+    "Rear camera": "108MP main + 8MP ultrawide + 2MP macro",
+    "Front camera": "16MP",
+    "Battery": "5,000mAh",
+    "Charging": "33W fast charging (charger in box)",
+    "Rating": "IP54 splash resistant"
+  },
+  "keySpecChips": ["AMOLED 120Hz", "108MP camera", "5000mAh"],
+  "pros": [
+    "Bright, crisp AMOLED at a budget price",
+    "108MP main camera resolves lots of daylight detail",
+    "Slim, light body for a 5,000mAh phone",
+    "Charger included in the box"
+  ],
+  "cons": [
+    "Dimensity 6080 is only adequate for heavy gaming",
+    "MIUI/HyperOS ships with preinstalled apps you'll want to remove",
+    "No OIS on the main camera"
+  ],
+  "whoFor": "Buyers under ₹15,000 who want the nicest display and camera detail for social media, video and everyday use.",
+  "whoNot": "Gamers who want sustained high-fps performance — a phone with a stronger chipset serves them better at this price.",
+  "editorialScore": 7.6,
+  "priceBand": "under-15000",
+  "useCases": ["students", "family"],
+  "features": ["5g", "amoled", "120hz"]
+}

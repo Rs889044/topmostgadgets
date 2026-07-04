@@ -9,8 +9,11 @@ export const AUTHOR_NAME = 'Rajat Sharma';
 /** Public profile URLs for the author entity (Person sameAs). Fill as they exist. */
 export const AUTHOR_SAME_AS: string[] = [];
 
-/** Contact address — mailbox goes live with the domain (see docs/OPERATIONS.md). */
-export const CONTACT_EMAIL = 'hello@topmostgadgets.com';
+/**
+ * Contact address — temporary Gmail until the domain mailbox exists; swap to
+ * hello@topmostgadgets.com at go-live (see docs/OPERATIONS.md).
+ */
+export const CONTACT_EMAIL = 'r2s889044@gmail.com';
 
 /** Raster/vector logo used in Organization JSON-LD; real logo art lands in Phase 7. */
 export const LOGO_PATH = '/favicon.svg';

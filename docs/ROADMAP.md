@@ -3,7 +3,7 @@
 **This file is the memory between sessions.** Read it first; update status + session log
 before ending every session. Full brief: `PROJECT-BRIEF.md`. Rules: `CLAUDE.md`.
 
-## Status: Phase 1 complete → next up Phase 2
+## Status: Phase 2 in progress (schema + taxonomy done; catalog 27/~120)
 
 - [x] **Phase 0 — Docs + scaffold** (2026-07-03)
   - [x] CLAUDE.md + all docs/ (PRD, ARCHITECTURE, DATA-MODEL, DATA-SOURCES, AFFILIATE,
@@ -18,10 +18,19 @@ before ending every session. Full brief: `PROJECT-BRIEF.md`. Rules: `CLAUDE.md`.
       (max-image-preview:large baked in), Breadcrumbs (+BreadcrumbList), `lib/jsonld.ts`
       (WebSite/Organization/Person/BreadcrumbList/ItemList/Product/FAQPage/Article),
       legal placeholder pages ×6 + 404 + robots.txt + favicon + og-default.png
-- [ ] **Phase 2 — Data layer**: Zod product schema (status/lastUpdated/features),
-      `lib/taxonomy.ts`, seed catalog ~100–150 products / 10 categories
-      (mobiles, laptops, earbuds, smartwatches, power banks, TVs, refrigerators,
-      washing machines, ACs, printers)
+- [~] **Phase 2 — Data layer** (in progress):
+  - [x] Zod product schema in `src/content.config.ts` (status/lastUpdated/features,
+        strict, superRefine cross-checks vs taxonomy) — bad data fails the build
+  - [x] `lib/taxonomy.ts`: 10 categories, per-category ₹ bands + feature tags,
+        use cases, brands registry
+  - [x] Catalog tranche 1 (27): mobiles ×14 (under-15000 ×5, under-20000 ×5,
+        under-30000 ×4), earbuds ×13 (under-2000 ×4, under-3000 ×5, under-5000 ×4)
+  - [ ] Tranche 2: smartwatches, power banks, TVs (~30 products)
+  - [ ] Tranche 3: refrigerators, washing machines, ACs, printers, laptops (~40)
+  - [ ] 2026-model sweep via web research (catalog is ≤2025 models so far)
+  - [ ] Image-sourcing pass (manufacturer press images + imageSource provenance)
+  - [ ] Pre-launch verification pass: re-verify specs + price bands against
+        manufacturer India pages (REQUIRED before lists go public — see DATA-MODEL)
 - [ ] **Phase 3 — Engine**: tagging → live set → all routes (best/hub/product/compare/
       alternatives + index hubs), honest ranking (document in DATA-MODEL + /how-we-rank)
 - [ ] **Phase 4 — SEO**: validate-seo per-pattern JSON-LD rules, segmented sitemaps +
@@ -46,6 +55,25 @@ before ending every session. Full brief: `PROJECT-BRIEF.md`. Rules: `CLAUDE.md`.
   segmented sitemaps + IndexNow.
 
 ## Session log
+
+### 2026-07-04 — Session 3: Phase 2 (part 1)
+- Contact email: Rajat confirmed interim address **r2s889044@gmail.com** (deliberate
+  separate inbox, NOT a typo of rs889044) → site.ts; swap to hello@ at go-live.
+- Taxonomy: 10 categories with per-category ₹ bands, feature tags (combo-page fuel),
+  use cases, brands registry. Product Zod schema: strict + superRefine (brand must be
+  registered, band must belong to category, features validated per category).
+- Schema decisions (documented in DATA-MODEL amendments): `retailers` optional →
+  buy buttons fall back to retailer search URLs until hand-verified product URLs
+  exist; `image` optional during build-out → reserved-space placeholder, CLS 0.
+- Catalog tranche 1: 27 products (14 phones, 13 earbuds), specs limited to
+  manufacturer-verifiable rows, honest pros/cons/whoFor/whoNot, editorial scores.
+  All ≤2025 models (knowledge cutoff) — 2026 sweep + verification pass scheduled.
+- Astro 7/Zod 4 modernization: `z` from `astro/zod`, `code: 'custom'`, `z.url()`.
+- QA green (0 errors/warnings/hints). Pushed.
+- **Next session: finish Phase 2 tranche 2** (smartwatches, power banks, TVs) or
+  jump to Phase 3 engine with current 27 (mobiles/earbuds lists already viable —
+  7 combo pages pass thresholds). Recommend: Phase 3 next for visible progress,
+  tranches continue after.
 
 ### 2026-07-04 — Session 2: Phase 1
 - GitHub remote live: github.com/Rs889044/topmostgadgets (Rajat pushed Phase 0).

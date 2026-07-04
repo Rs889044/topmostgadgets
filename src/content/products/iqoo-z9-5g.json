@@ -1,0 +1,35 @@
+{
+  "name": "iQOO Z9 5G",
+  "category": "mobiles",
+  "brand": "iqoo",
+  "modelYear": 2024,
+  "status": "current",
+  "lastUpdated": "2026-07-04",
+  "specs": {
+    "Display": "6.44-inch AMOLED, 120Hz refresh rate",
+    "Processor": "MediaTek Dimensity 7200",
+    "RAM / Storage": "8GB with 128GB/256GB",
+    "Rear camera": "50MP Sony IMX882 main with OIS + 2MP depth",
+    "Front camera": "16MP",
+    "Battery": "5,000mAh",
+    "Charging": "44W fast charging"
+  },
+  "keySpecChips": ["OIS camera", "AMOLED 120Hz", "44W charging"],
+  "pros": [
+    "Strong Dimensity 7200 performance for gaming at this price",
+    "OIS-equipped Sony sensor punches above its class in low light",
+    "Compact-ish AMOLED that's comfortable one-handed",
+    "44W charging refuels quickly"
+  ],
+  "cons": [
+    "2MP depth camera is filler — no ultrawide",
+    "Funtouch OS ships with bloatware",
+    "Plastic frame and back"
+  ],
+  "whoFor": "Gamers and camera-curious buyers who want OIS and smooth performance under ₹20,000.",
+  "whoNot": "Ultrawide-camera users and bloatware-haters — cleaner-software rivals exist in this band.",
+  "editorialScore": 7.6,
+  "priceBand": "under-20000",
+  "useCases": ["gaming", "students"],
+  "features": ["5g", "amoled", "120hz", "ois"]
+}

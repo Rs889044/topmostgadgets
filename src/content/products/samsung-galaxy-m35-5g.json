@@ -1,0 +1,36 @@
+{
+  "name": "Samsung Galaxy M35 5G",
+  "category": "mobiles",
+  "brand": "samsung",
+  "modelYear": 2024,
+  "status": "current",
+  "lastUpdated": "2026-07-04",
+  "specs": {
+    "Display": "6.6-inch Super AMOLED+, 120Hz refresh rate, Gorilla Glass Victus+",
+    "Processor": "Samsung Exynos 1380",
+    "RAM / Storage": "6GB/8GB with 128GB/256GB, expandable via microSD",
+    "Rear camera": "50MP main with OIS + 8MP ultrawide + 2MP macro",
+    "Front camera": "13MP",
+    "Battery": "6,000mAh",
+    "Charging": "25W fast charging",
+    "Software": "One UI with 4 generations of Android upgrades promised"
+  },
+  "keySpecChips": ["sAMOLED 120Hz", "6000mAh", "50MP OIS"],
+  "pros": [
+    "Excellent Super AMOLED+ 120Hz panel protected by Victus+ glass",
+    "6,000mAh battery is a genuine two-day performer",
+    "OIS camera with Samsung's dependable image processing",
+    "4 OS generations — among the longest support in this band"
+  ],
+  "cons": [
+    "25W charging is slow; a full top-up takes well over an hour",
+    "Chunky and heavy in hand",
+    "No charger in the box"
+  ],
+  "whoFor": "Long-haul buyers who want display quality, battery life and years of updates from a trusted service network.",
+  "whoNot": "Anyone who hates slow charging or wants a light phone — this is a heavy device with modest charging speeds.",
+  "editorialScore": 8.0,
+  "priceBand": "under-20000",
+  "useCases": ["family", "students", "office"],
+  "features": ["5g", "amoled", "120hz", "ois", "6000mah"]
+}

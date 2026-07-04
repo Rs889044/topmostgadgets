@@ -1,0 +1,33 @@
+{
+  "name": "Redmi Buds 5",
+  "category": "earbuds",
+  "brand": "redmi",
+  "modelYear": 2024,
+  "status": "current",
+  "lastUpdated": "2026-07-04",
+  "specs": {
+    "ANC": "Active Noise Cancellation up to 46dB",
+    "Drivers": "12.4mm dynamic drivers",
+    "Playback": "Up to 38 hours total with the case",
+    "Bluetooth": "5.3 with Google Fast Pair",
+    "Charging": "USB Type-C"
+  },
+  "keySpecChips": ["46dB ANC", "12.4mm drivers", "38h total playback"],
+  "pros": [
+    "46dB ANC is remarkably strong for the price — genuinely quiets commutes",
+    "Large drivers with a warm, comfortable sound",
+    "Solid 38-hour combined battery",
+    "Comfortable stemmed fit with wear detection"
+  ],
+  "cons": [
+    "Transparency mode sounds processed",
+    "Mediocre mic quality in wind",
+    "App EQ options are fairly shallow"
+  ],
+  "whoFor": "Commuters under ₹3,000 — the strongest ANC in the band, with comfort to wear all day.",
+  "whoNot": "Call-first users and audiophile tinkerers; mics and EQ depth are its weak spots.",
+  "editorialScore": 7.8,
+  "priceBand": "under-3000",
+  "useCases": ["travel", "students"],
+  "features": ["anc"]
+}

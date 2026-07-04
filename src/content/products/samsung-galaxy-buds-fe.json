@@ -1,0 +1,33 @@
+{
+  "name": "Samsung Galaxy Buds FE",
+  "category": "earbuds",
+  "brand": "samsung",
+  "modelYear": 2023,
+  "status": "current",
+  "lastUpdated": "2026-07-04",
+  "specs": {
+    "ANC": "Active Noise Cancellation",
+    "Playback": "Up to 8.5 hours (buds) / around 30 hours with the case, ANC off",
+    "Fit": "Wing-tip design for a secure fit",
+    "Mics": "3 mics per bud with machine-learning call processing",
+    "Ecosystem": "Auto-switching across Samsung devices"
+  },
+  "keySpecChips": ["Samsung ANC", "Wing-tip fit", "30h total playback"],
+  "pros": [
+    "Effective ANC with Samsung's mature tuning — clear, balanced sound",
+    "Wing tips lock in securely for workouts",
+    "Excellent call quality for the class",
+    "Seamless pairing and switching within the Galaxy ecosystem"
+  ],
+  "cons": [
+    "Best features need a Samsung phone (Galaxy Wearable app, seamless codec)",
+    "No wireless charging on the case",
+    "Bulkier buds than sleek rivals"
+  ],
+  "whoFor": "Samsung phone owners under ₹5,000 — the ecosystem perks and call quality justify the pick on their own.",
+  "whoNot": "iPhone users and non-Samsung Android users, who lose the ecosystem features that make these special.",
+  "editorialScore": 7.9,
+  "priceBand": "under-5000",
+  "useCases": ["office", "travel"],
+  "features": ["anc", "enc-mic"]
+}

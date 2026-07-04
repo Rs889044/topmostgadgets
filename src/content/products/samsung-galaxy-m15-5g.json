@@ -1,0 +1,36 @@
+{
+  "name": "Samsung Galaxy M15 5G",
+  "category": "mobiles",
+  "brand": "samsung",
+  "modelYear": 2024,
+  "status": "current",
+  "lastUpdated": "2026-07-04",
+  "specs": {
+    "Display": "6.5-inch Super AMOLED, 90Hz refresh rate",
+    "Processor": "MediaTek Dimensity 6100+",
+    "RAM / Storage": "4GB/6GB/8GB with 128GB, expandable via microSD",
+    "Rear camera": "50MP main + 5MP ultrawide + 2MP macro",
+    "Front camera": "13MP",
+    "Battery": "6,000mAh",
+    "Charging": "25W fast charging",
+    "Software": "One UI with 4 generations of Android upgrades promised"
+  },
+  "keySpecChips": ["Super AMOLED", "6000mAh", "4 OS updates"],
+  "pros": [
+    "Super AMOLED display — the punchiest panel in its price class",
+    "6,000mAh battery easily crosses a day and a half",
+    "Class-leading software promise: 4 OS generations",
+    "Samsung's wide service network"
+  ],
+  "cons": [
+    "25W charging is slow for a 6,000mAh cell",
+    "90Hz instead of the 120Hz most rivals offer",
+    "Dimensity 6100+ is a modest performer"
+  ],
+  "whoFor": "Buyers who keep a phone for years — the AMOLED panel plus Samsung's long update promise age exceptionally well.",
+  "whoNot": "Power users and gamers; performance-per-rupee is stronger elsewhere in this band.",
+  "editorialScore": 7.5,
+  "priceBand": "under-15000",
+  "useCases": ["family", "students"],
+  "features": ["5g", "amoled", "6000mah"]
+}

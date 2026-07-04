@@ -1,0 +1,37 @@
+{
+  "name": "Nothing Phone (3a)",
+  "category": "mobiles",
+  "brand": "nothing",
+  "modelYear": 2025,
+  "status": "current",
+  "lastUpdated": "2026-07-04",
+  "specs": {
+    "Display": "6.77-inch AMOLED, 120Hz refresh rate",
+    "Processor": "Snapdragon 7s Gen 3",
+    "RAM / Storage": "8GB with 128GB/256GB",
+    "Rear camera": "50MP main + 50MP 2x telephoto + 8MP ultrawide",
+    "Front camera": "32MP",
+    "Battery": "5,000mAh",
+    "Charging": "50W fast charging",
+    "Software": "Nothing OS — 3 Android upgrades + 6 years of security updates",
+    "Rating": "IP64 dust and splash resistant"
+  },
+  "keySpecChips": ["50MP telephoto", "Glyph lights", "3 OS updates"],
+  "pros": [
+    "Real 2x telephoto lens — rare and genuinely useful at this price",
+    "Clean, fast Nothing OS with a long update promise",
+    "Distinctive transparent design with Glyph lighting",
+    "Bright AMOLED that handles harsh sunlight well"
+  ],
+  "cons": [
+    "Snapdragon 7s Gen 3 is good, not class-leading, for gaming",
+    "Glyph features are fun but easy to stop using",
+    "No wireless charging"
+  ],
+  "whoFor": "Buyers under ₹30,000 who want a versatile triple camera, standout design and clean long-supported software.",
+  "whoNot": "Spec-sheet gamers — raw GPU power is stronger on performance-focused rivals at the same price.",
+  "editorialScore": 8.2,
+  "priceBand": "under-30000",
+  "useCases": ["creators", "students"],
+  "features": ["5g", "amoled", "120hz", "ois"]
+}

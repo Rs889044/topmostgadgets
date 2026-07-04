@@ -1,0 +1,36 @@
+{
+  "name": "vivo T3x 5G",
+  "category": "mobiles",
+  "brand": "vivo",
+  "modelYear": 2024,
+  "status": "current",
+  "lastUpdated": "2026-07-04",
+  "specs": {
+    "Display": "6.72-inch LCD, 120Hz refresh rate",
+    "Processor": "Snapdragon 6 Gen 1",
+    "RAM / Storage": "4GB/6GB/8GB with 128GB",
+    "Rear camera": "50MP main + 2MP depth",
+    "Front camera": "8MP",
+    "Battery": "6,000mAh",
+    "Charging": "44W fast charging",
+    "Rating": "IP64 dust and splash resistant"
+  },
+  "keySpecChips": ["6000mAh", "44W charging", "Snapdragon 6 Gen 1"],
+  "pros": [
+    "Massive 6,000mAh battery comfortably lasts a heavy day and more",
+    "Snapdragon 6 Gen 1 is efficient and smooth for the price",
+    "44W charging is quick for this battery size",
+    "IP64 rating is rare at this price"
+  ],
+  "cons": [
+    "LCD panel — deep blacks and contrast can't match AMOLED rivals",
+    "8MP selfie camera is basic",
+    "Bulkier and heavier than slimmer rivals"
+  ],
+  "whoFor": "Battery-first buyers — students and travellers who want two-day endurance with dependable everyday performance.",
+  "whoNot": "Anyone who prioritises display quality or selfies; AMOLED rivals in this band look noticeably better.",
+  "editorialScore": 7.4,
+  "priceBand": "under-15000",
+  "useCases": ["students", "travel"],
+  "features": ["5g", "6000mah", "120hz"]
+}

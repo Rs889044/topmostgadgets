@@ -1,0 +1,36 @@
+{
+  "name": "POCO X7 Pro",
+  "category": "mobiles",
+  "brand": "poco",
+  "modelYear": 2025,
+  "status": "current",
+  "lastUpdated": "2026-07-04",
+  "specs": {
+    "Display": "6.67-inch 1.5K AMOLED, 120Hz refresh rate",
+    "Processor": "MediaTek Dimensity 8400 Ultra",
+    "RAM / Storage": "8GB/12GB with 256GB",
+    "Rear camera": "50MP main with OIS + 8MP ultrawide",
+    "Front camera": "20MP",
+    "Battery": "6,000mAh",
+    "Charging": "90W fast charging",
+    "Rating": "IP68/IP69 dust and water resistance"
+  },
+  "keySpecChips": ["Dimensity 8400 Ultra", "6000mAh", "IP68/69"],
+  "pros": [
+    "Dimensity 8400 Ultra delivers near-flagship gaming performance",
+    "6,000mAh battery plus 90W charging is a superb endurance combo",
+    "Sharp 1.5K AMOLED with high brightness",
+    "Serious IP68/IP69 water resistance at a mid-range price"
+  ],
+  "cons": [
+    "HyperOS preloads plenty of apps",
+    "Camera is good but clearly second priority to performance",
+    "No telephoto lens"
+  ],
+  "whoFor": "Gamers under ₹30,000 — the strongest sustained performance in its class, with battery to match.",
+  "whoNot": "Camera-first or clean-software buyers; rivals beat it on both fronts at this price.",
+  "editorialScore": 8.1,
+  "priceBand": "under-30000",
+  "useCases": ["gaming", "students"],
+  "features": ["5g", "amoled", "120hz", "ois", "6000mah"]
+}

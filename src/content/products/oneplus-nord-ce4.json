@@ -1,0 +1,35 @@
+{
+  "name": "OnePlus Nord CE4",
+  "category": "mobiles",
+  "brand": "oneplus",
+  "modelYear": 2024,
+  "status": "current",
+  "lastUpdated": "2026-07-04",
+  "specs": {
+    "Display": "6.7-inch AMOLED, 120Hz refresh rate",
+    "Processor": "Snapdragon 7 Gen 3",
+    "RAM / Storage": "8GB with 128GB/256GB, expandable via microSD",
+    "Rear camera": "50MP Sony LYT-600 main with OIS + 8MP ultrawide",
+    "Front camera": "16MP",
+    "Battery": "5,500mAh",
+    "Charging": "100W SUPERVOOC (charger in box)"
+  },
+  "keySpecChips": ["100W charging", "Snapdragon 7 Gen 3", "AMOLED 120Hz"],
+  "pros": [
+    "100W charging — a near-full battery in about half an hour",
+    "Snapdragon 7 Gen 3 handles gaming comfortably",
+    "OIS main camera with OnePlus's mature tuning",
+    "Rare combo of microSD expansion and a big 5,500mAh battery"
+  ],
+  "cons": [
+    "Plastic frame keeps it from feeling truly premium",
+    "No IP rating certification advertised for India",
+    "OxygenOS now ships with more preloads than old OnePlus phones"
+  ],
+  "whoFor": "Speed-first buyers — fast chip, fast charging, fluid software — who still want storage expansion.",
+  "whoNot": "Buyers who want flagship build feel or a strong ultrawide; both are compromises here.",
+  "editorialScore": 8.0,
+  "priceBand": "under-30000",
+  "useCases": ["gaming", "office"],
+  "features": ["5g", "amoled", "120hz", "ois"]
+}
