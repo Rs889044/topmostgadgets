@@ -3,7 +3,7 @@
 **This file is the memory between sessions.** Read it first; update status + session log
 before ending every session. Full brief: `PROJECT-BRIEF.md`. Rules: `CLAUDE.md`.
 
-## Status: Phase 0 complete → next up Phase 1
+## Status: Phase 1 complete → next up Phase 2
 
 - [x] **Phase 0 — Docs + scaffold** (2026-07-03)
   - [x] CLAUDE.md + all docs/ (PRD, ARCHITECTURE, DATA-MODEL, DATA-SOURCES, AFFILIATE,
@@ -13,9 +13,11 @@ before ending every session. Full brief: `PROJECT-BRIEF.md`. Rules: `CLAUDE.md`.
   - [x] `.nvmrc` (22) · `.gitignore` · `.env.example` · git init (master)
   - [x] `scripts/validate-seo.ts` v1 (site-wide invariants) wired as `npm run validate-seo`
   - [x] QA gate green: check → build → validate-seo
-- [ ] **Phase 1 — Foundations**: BaseLayout, design tokens (light/airy/commerce-grade),
-      Header/Footer (+ disclosure line), `<Seo>` component, Breadcrumbs, `lib/jsonld.ts`
-      (incl. Person), placeholder legal pages
+- [x] **Phase 1 — Foundations** (2026-07-04): BaseLayout, design tokens
+      (light/airy/commerce-grade), Header/Footer (+ disclosure line), `<Seo>` component
+      (max-image-preview:large baked in), Breadcrumbs (+BreadcrumbList), `lib/jsonld.ts`
+      (WebSite/Organization/Person/BreadcrumbList/ItemList/Product/FAQPage/Article),
+      legal placeholder pages ×6 + 404 + robots.txt + favicon + og-default.png
 - [ ] **Phase 2 — Data layer**: Zod product schema (status/lastUpdated/features),
       `lib/taxonomy.ts`, seed catalog ~100–150 products / 10 categories
       (mobiles, laptops, earbuds, smartwatches, power banks, TVs, refrigerators,
@@ -44,6 +46,31 @@ before ending every session. Full brief: `PROJECT-BRIEF.md`. Rules: `CLAUDE.md`.
   segmented sitemaps + IndexNow.
 
 ## Session log
+
+### 2026-07-04 — Session 2: Phase 1
+- GitHub remote live: github.com/Rs889044/topmostgadgets (Rajat pushed Phase 0).
+  Domain purchase still pending (blocks nothing until Phase 8).
+- Libs: `site.ts` (identity constants), `seo.ts` (canonicalUrl/absoluteUrl),
+  `jsonld.ts` (all builders; Product type makes ratings/offers unrepresentable).
+- Components: Seo, BaseLayout (skip link), Header (links only to existing pages —
+  category nav waits for Phase 3 hubs), Footer (disclosure line + legal links),
+  Breadcrumbs (visual + JSON-LD).
+- Tokens in global.css: near-white canvas, indigo accent (AA link shade), card
+  radius/shadow, focus-visible, reduced-motion, `.prose-basic`. System font stack for
+  now — self-hosted variable font is a Phase 7 decision.
+- Pages: about, contact, how-we-rank, affiliate-disclosure, privacy-policy,
+  cookie-policy (honest placeholder-but-real content), 404, homepage rewrite.
+  robots.txt, favicon.svg, og-default.png (qlmanage-rendered placeholder; real OG art
+  in Phase 7). Contact email hello@topmostgadgets.com — Rajat must set up forwarding
+  (OPERATIONS.md).
+- Fixed validate-seo bug: attribute regex truncated values at apostrophes
+  (privacy description measured 44 chars); now quote-aware.
+- QA green (8 pages, 0 warnings). Visual check: desktop + true-390px mobile verified
+  via headless Chrome (note: Chrome's --window-size clamps at 500px — use the iframe
+  trick in scratchpad for real mobile-width shots).
+- **Next session: Phase 2** — Zod product schema + content collections, taxonomy lib,
+  seed catalog begins (target ~100–150 products / 10 categories; start with mobiles +
+  earbuds for fastest credible lists). No blockers.
 
 ### 2026-07-03 — Session 1: Phase 0
 - Asked + locked the 5 setup questions (see Decisions log).

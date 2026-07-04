@@ -7,7 +7,9 @@ and **Claude** (everything in the repo). Keep this split current.
 
 - [ ] Purchase **topmostgadgets.com** (registrar of choice; Cloudflare Registrar
       pairs well with Pages)
-- [ ] Create GitHub repo `topmostgadgets` (private ok) + push access
+- [ ] Set up mailbox/forwarding for **hello@topmostgadgets.com** (published on
+      /contact and /privacy-policy) once the domain exists
+- [x] Create GitHub repo + push access — done 2026-07-04: github.com/Rs889044/topmostgadgets
 - [ ] Cloudflare Pages project → connect GitHub repo
       (build: `npm run build`, output: `dist`, Node 22 via `.nvmrc`)
 - [ ] Point domain to Cloudflare Pages (apex + www redirect)

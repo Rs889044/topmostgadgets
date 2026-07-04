@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { CONTACT_EMAIL } from '../lib/site';
+---
+
+<BaseLayout
+  title="Contact Topmost Gadgets"
+  description="Get in touch with Topmost Gadgets for corrections, product suggestions, or feedback on our lists and buying guides."
+>
+  <Breadcrumbs items={[{ name: 'Contact' }]} />
+  <article class="prose-basic mx-auto px-4 py-10">
+    <h1 class="text-3xl font-bold tracking-tight">Contact us</h1>
+    <p>
+      Spotted an outdated spec, a discontinued product still on a list, or have a
+      suggestion for something we should cover? We genuinely want to hear it —
+      corrections make the site better for everyone.
+    </p>
+    <h2>Email</h2>
+    <p>
+      Write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We read everything;
+      correction reports get priority.
+    </p>
+    <h2>What to include</h2>
+    <ul>
+      <li>For corrections: the page URL and the spec or claim you believe is wrong.</li>
+      <li>For suggestions: the category and budget you'd like covered.</li>
+    </ul>
+  </article>
+</BaseLayout>

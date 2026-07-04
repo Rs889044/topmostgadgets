@@ -1,38 +1,64 @@
 ---
-// Phase 0 placeholder — replaced by the real homepage in Phase 1+.
-// Head tags are inline here until the shared <Seo> component exists (Phase 1).
-import '../styles/global.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { webSite, organization } from '../lib/jsonld';
 
-const title = 'Topmost Gadgets — Honest Best-of Gadget & Appliance Lists';
-const description =
-  'Research-based Top 10 lists, comparisons and buying guides for mobiles, laptops, TVs and home appliances in India. Honest picks, clear pros and cons, no hype.';
-const canonical = new URL('/', Astro.site).href;
+// Category grid, list carousels etc. land in Phase 3 when those pages exist
+// (live-set rule: never link to a page that isn't generated).
+const pillars = [
+  {
+    title: 'Honest verdicts',
+    body: 'Clear pros and cons, and who should skip a product — research-based, never pretend lab tests.',
+  },
+  {
+    title: 'Budget-first lists',
+    body: 'Best picks by real Indian budgets: under ₹15,000 phones, under ₹60,000 gaming laptops, and more.',
+  },
+  {
+    title: 'Jargon-free guides',
+    body: 'AC tonnage, OLED vs QLED, front load vs top load — explained in plain English before you spend.',
+  },
+];
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL('/og-default.png', Astro.site).href} />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
-  </head>
-  <body class="min-h-screen bg-canvas text-ink antialiased">
-    <main class="mx-auto max-w-3xl px-4 py-24 text-center">
-      <h1 class="text-4xl font-bold tracking-tight">Topmost Gadgets</h1>
-      <p class="mt-4 text-lg text-ink-muted">
-        Honest, research-based best-of lists for gadgets, electronics and home appliances —
-        launching soon.
-      </p>
-    </main>
-  </body>
-</html>
+<BaseLayout
+  title="Topmost Gadgets — Honest Best-of Gadget & Appliance Lists"
+  description="Research-based Top 10 lists, comparisons and buying guides for mobiles, laptops, TVs and home appliances in India. Honest picks, clear pros and cons, no hype."
+  jsonLd={[webSite(), organization()]}
+>
+  <section class="mx-auto max-w-6xl px-4 pt-16 pb-12 text-center sm:pt-24">
+    <h1 class="mx-auto max-w-2xl text-4xl font-extrabold tracking-tight sm:text-5xl">
+      Find the right gadget for your budget — <span class="text-accent">honestly.</span>
+    </h1>
+    <p class="mx-auto mt-5 max-w-xl text-lg text-ink-muted">
+      Research-based best-of lists, comparisons and jargon-free buying guides for
+      gadgets, electronics and home appliances in India. Launching soon.
+    </p>
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+      <a
+        href="/how-we-rank/"
+        class="rounded-lg bg-accent px-5 py-2.5 font-semibold text-white shadow-card hover:bg-accent-strong"
+      >
+        How we rank
+      </a>
+      <a
+        href="/about/"
+        class="rounded-lg border border-line bg-surface px-5 py-2.5 font-semibold text-ink hover:border-accent hover:text-accent-strong"
+      >
+        About the site
+      </a>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pb-16" aria-label="What makes Topmost Gadgets different">
+    <div class="grid gap-4 sm:grid-cols-3">
+      {
+        pillars.map((p) => (
+          <div class="rounded-card border border-line bg-surface p-6 text-left shadow-card">
+            <h2 class="text-base font-bold">{p.title}</h2>
+            <p class="mt-2 text-sm leading-6 text-ink-muted">{p.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

@@ -42,7 +42,10 @@ function htmlFiles(dir: string): string[] {
 function tagAttr(html: string, tag: string, matchAttr: string, matchVal: string, getAttr: string): string | undefined {
   const tagRe = new RegExp(`<${tag}\\b[^>]*${matchAttr}=["']${matchVal}["'][^>]*>`, 'i');
   const found = html.match(tagRe)?.[0];
-  return found?.match(new RegExp(`${getAttr}=["']([^"']*)["']`, 'i'))?.[1]?.trim();
+  if (!found) return undefined;
+  // Quote-aware: a double-quoted value may contain apostrophes and vice versa.
+  const m = found.match(new RegExp(`${getAttr}=(?:"([^"]*)"|'([^']*)')`, 'i'));
+  return (m?.[1] ?? m?.[2])?.trim();
 }
 
 const errors: string[] = [];

@@ -1,0 +1,49 @@
+---
+/**
+ * Shared head tags — every page renders exactly one <Seo> (via BaseLayout).
+ * Invariants enforced post-build by scripts/validate-seo.ts; length targets in
+ * docs/CONTENT-GUIDELINES.md (title ≤65, description 50–170).
+ */
+import type { JsonLd } from '../lib/jsonld';
+import { canonicalUrl, absoluteUrl } from '../lib/seo';
+import { DEFAULT_OG_IMAGE, SITE_NAME } from '../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+  type?: 'website' | 'article';
+  /** Site-relative path to the OG image (≥1200px wide). */
+  ogImage?: string;
+  noindex?: boolean;
+  jsonLd?: JsonLd[];
+}
+
+const { title, description, type = 'website', ogImage = DEFAULT_OG_IMAGE, noindex = false, jsonLd = [] } = Astro.props;
+
+const canonical = canonicalUrl(Astro.url.pathname);
+const ogImageAbs = absoluteUrl(ogImage);
+// max-image-preview:large is a Google Discover prerequisite — site-wide, always.
+const robots = (noindex ? 'noindex, nofollow' : 'index, follow') + ', max-image-preview:large';
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta name="robots" content={robots} />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="sitemap" href="/sitemap-index.xml" />
+
+<meta property="og:site_name" content={SITE_NAME} />
+<meta property="og:type" content={type} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImageAbs} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageAbs} />
+
+{jsonLd.map((node) => <script is:inline type="application/ld+json" set:html={JSON.stringify(node)} />)}

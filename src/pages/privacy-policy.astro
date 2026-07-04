@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { CONTACT_EMAIL } from '../lib/site';
+---
+
+<BaseLayout
+  title="Privacy Policy — Topmost Gadgets"
+  description="What data Topmost Gadgets collects and doesn't collect, how consent-gated analytics and advertising work, and your rights under GDPR and CCPA."
+>
+  <Breadcrumbs items={[{ name: 'Privacy policy' }]} />
+  <article class="prose-basic mx-auto px-4 py-10">
+    <h1 class="text-3xl font-bold tracking-tight">Privacy policy</h1>
+    <p>
+      Topmost Gadgets is a static content website. We have no user accounts, no forms
+      that store your data on our servers, and we do not sell personal information.
+      This policy explains the little that does happen, and will be updated before any
+      analytics or advertising goes live.
+    </p>
+
+    <h2>What we collect today</h2>
+    <p>
+      Nothing personally identifiable. Our hosting provider processes standard server
+      logs (IP address, user agent) to serve pages and protect against abuse, as all
+      web hosts do.
+    </p>
+
+    <h2>Analytics and advertising (consent-gated, when live)</h2>
+    <ul>
+      <li><strong>Google Analytics 4</strong> — loads only after you accept the cookie consent banner; used in aggregate to understand which pages help readers.</li>
+      <li><strong>Google AdSense</strong> — if and when ads run, they load only after consent; Google's use of advertising cookies is described in <a href="https://policies.google.com/technologies/ads" rel="noopener" target="_blank">Google's advertising policies</a>.</li>
+      <li>Declining consent keeps the site fully functional — content never depends on tracking.</li>
+    </ul>
+
+    <h2>Affiliate links</h2>
+    <p>
+      When you click a retailer button, the retailer (e.g. Amazon, Flipkart) may set
+      cookies on their own site to attribute the visit. That happens on their domain,
+      under their privacy policy. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.
+    </p>
+
+    <h2>Your rights</h2>
+    <p>
+      Under the GDPR, CCPA and similar laws you can request access to or deletion of
+      personal data. Since we don't hold personal data, such requests will usually be
+      referred to the third party involved — but email us at
+      <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> and we'll help.
+    </p>
+
+    <h2>Changes</h2>
+    <p>
+      This policy will be revised (with the date below updated) before consent banners,
+      analytics or ads go live. Effective date: to be set at public launch.
+    </p>
+  </article>
+</BaseLayout>

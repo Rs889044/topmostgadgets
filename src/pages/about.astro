@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { person, organization } from '../lib/jsonld';
+import { AUTHOR_NAME } from '../lib/site';
+---
+
+<BaseLayout
+  title="About Topmost Gadgets — Who We Are & What We Do"
+  description="Topmost Gadgets is an independent, research-based site curating honest best-of lists for gadgets and home appliances in India. Run by Rajat Sharma."
+  jsonLd={[person(), organization()]}
+>
+  <Breadcrumbs items={[{ name: 'About' }]} />
+  <article class="prose-basic mx-auto px-4 py-10">
+    <h1 class="text-3xl font-bold tracking-tight">About Topmost Gadgets</h1>
+    <p>
+      Topmost Gadgets is an independent site that curates honest, research-based "best of"
+      lists, comparisons and buying guides for consumer tech and home appliances —
+      mobiles, laptops, TVs, refrigerators, ACs and more — with an India-first focus.
+    </p>
+
+    <h2>Who runs this site</h2>
+    <p>
+      I'm <strong>{AUTHOR_NAME}</strong>, the editor behind Topmost Gadgets and its sibling
+      site Topmost Movies. I research every category hands-deep in manufacturer spec
+      sheets so you don't have to decode jargon or wade through fifty near-identical
+      listings to find the right pick for your budget.
+    </p>
+
+    <h2>How we work</h2>
+    <p>
+      Our recommendations are <strong>research-based comparison and curation</strong> — we
+      analyse official specifications, real-world value for money and brand service
+      reputation. We don't claim hands-on lab testing, and we never rank a product higher
+      because of commissions. The full methodology is on our
+      <a href="/how-we-rank/">how we rank</a> page, and how we make money is on our
+      <a href="/affiliate-disclosure/">affiliate disclosure</a> page.
+    </p>
+
+    <h2>Contact</h2>
+    <p>Questions, corrections or feedback are welcome — see the <a href="/contact/">contact page</a>.</p>
+  </article>
+</BaseLayout>

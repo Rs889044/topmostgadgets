@@ -1,0 +1,36 @@
+---
+/**
+ * Site header. Nav links ONLY to pages that exist (live-set rule) — the category
+ * mega-nav lands in Phase 3 when hubs are generated.
+ */
+const nav = [
+  { name: 'How we rank', href: '/how-we-rank/' },
+  { name: 'About', href: '/about/' },
+];
+const current = Astro.url.pathname;
+---
+
+<header class="border-b border-line bg-surface">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5">
+    <a href="/" class="text-lg font-extrabold tracking-tight" aria-label="Topmost Gadgets home">
+      Topmost<span class="text-accent">Gadgets</span>
+    </a>
+    <nav aria-label="Main">
+      <ul class="flex items-center gap-1 sm:gap-2">
+        {
+          nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={current.replace(/\/$/, '') === item.href.replace(/\/$/, '') ? 'page' : undefined}
+                class="rounded-lg px-3 py-2 text-sm font-medium text-ink-muted hover:bg-accent-soft hover:text-accent-strong aria-[current=page]:text-accent-strong"
+              >
+                {item.name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>

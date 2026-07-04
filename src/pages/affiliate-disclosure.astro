@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+---
+
+<BaseLayout
+  title="Affiliate Disclosure — Topmost Gadgets"
+  description="How Topmost Gadgets makes money: affiliate commissions from retailers like Amazon and Flipkart, disclosed plainly. Commissions never affect our rankings."
+>
+  <Breadcrumbs items={[{ name: 'Affiliate disclosure' }]} />
+  <article class="prose-basic mx-auto px-4 py-10">
+    <h1 class="text-3xl font-bold tracking-tight">Affiliate disclosure</h1>
+    <p>
+      Topmost Gadgets is reader-supported. Some links on this site are (or will become)
+      <strong>affiliate links</strong>: if you click one and buy something, the retailer
+      may pay us a commission. <strong>It costs you nothing extra</strong> — the price you
+      pay is the retailer's price either way.
+    </p>
+
+    <h2>Programs we participate in</h2>
+    <p>
+      We participate in, or are in the process of applying to, affiliate programs
+      including <strong>Amazon Associates</strong> (amazon.in), the
+      <strong>Flipkart Affiliate Program</strong>, and affiliate networks covering other
+      Indian retailers. Once our Amazon Associates membership is active, the following
+      required statement applies: <em>"As an Amazon Associate we earn from qualifying
+      purchases."</em>
+    </p>
+
+    <h2>What this never changes</h2>
+    <ul>
+      <li>Rankings and verdicts are decided before, and independently of, any commission — see <a href="/how-we-rank/">how we rank</a>.</li>
+      <li>We include products and honest cons regardless of whether a retailer pays us.</li>
+      <li>We show no prices; "check price" buttons take you to the retailer's live price.</li>
+    </ul>
+
+    <h2>How to spot them</h2>
+    <p>
+      Retailer buttons ("Check price on Amazon", "Check price on Flipkart") are the
+      affiliate links on this site, and every page that contains them carries a
+      disclosure notice like the one in our footer.
+    </p>
+  </article>
+</BaseLayout>

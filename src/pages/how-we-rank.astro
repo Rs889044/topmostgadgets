@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { person } from '../lib/jsonld';
+---
+
+<BaseLayout
+  title="How We Rank Products — Our Methodology"
+  description="How Topmost Gadgets picks and ranks products: research-based spec analysis, value for money, and honesty rules. No paid placements, no commission-based rankings."
+  jsonLd={[person()]}
+>
+  <Breadcrumbs items={[{ name: 'How we rank' }]} />
+  <article class="prose-basic mx-auto px-4 py-10">
+    <h1 class="text-3xl font-bold tracking-tight">How we rank products</h1>
+    <p>
+      Every list on Topmost Gadgets is <strong>research-based curation</strong>: we compare
+      official manufacturer specifications, value for money within a price band, and
+      brand service reputation in India. We do not run a hardware lab, and we will never
+      pretend we do — pages on this site never claim hands-on testing.
+    </p>
+
+    <h2>What goes into a ranking</h2>
+    <ul>
+      <li><strong>Spec analysis</strong> — from manufacturers' official spec sheets, summarised in plain English.</li>
+      <li><strong>Value for its price band</strong> — what you actually get for the money versus alternatives in the same band.</li>
+      <li><strong>Fit for the list's purpose</strong> — a "best for students" list weighs battery and durability over raw benchmarks.</li>
+      <li><strong>Recency</strong> — newer models rank higher when they're genuinely better, not just newer.</li>
+      <li><strong>Brand service network</strong> — after-sales reach matters in India and we factor it in.</li>
+    </ul>
+    <p>
+      The exact scoring model behind our lists will be documented here in more detail as
+      the catalog grows, and this page will always reflect the current system.
+    </p>
+
+    <h2>What never affects a ranking</h2>
+    <ul>
+      <li><strong>Commissions.</strong> Affiliate programs pay differently per category and retailer; our rankings ignore that entirely.</li>
+      <li><strong>Paid placements.</strong> There are none, and there never will be.</li>
+      <li><strong>Fabricated data.</strong> If a spec isn't published by the manufacturer, we say "not specified" — we don't guess, and we don't invent ratings.</li>
+    </ul>
+
+    <h2>Freshness</h2>
+    <p>
+      Lists show a "last updated" date that changes only when we substantively update
+      them — swapping in new models, removing discontinued ones, or re-ordering ranks.
+      Discontinued products are removed from lists automatically.
+    </p>
+
+    <h2>Mistakes</h2>
+    <p>
+      When we get something wrong, we fix it and update the page. Spotted an error?
+      <a href="/contact/">Tell us</a> — correction reports get priority.
+    </p>
+  </article>
+</BaseLayout>
