@@ -1,0 +1,31 @@
+---
+/**
+ * Product image with a reserved-space placeholder (CLS 0) until manufacturer press
+ * images are sourced (DATA-MODEL amendment). Renders the real image when present.
+ */
+interface Props {
+  name: string;
+  image?: { src: string; alt: string } | undefined;
+  class?: string;
+}
+const { name, image, class: cls = '' } = Astro.props;
+const initials = name
+  .split(/\s+/)
+  .slice(0, 2)
+  .map((w) => w.charAt(0).toUpperCase())
+  .join('');
+---
+
+{
+  image ? (
+    <img src={image.src} alt={image.alt} width="640" height="480" loading="lazy" class={`aspect-[4/3] w-full rounded-lg object-contain bg-surface ${cls}`} />
+  ) : (
+    <div
+      class={`flex aspect-[4/3] w-full items-center justify-center rounded-lg bg-accent-soft ${cls}`}
+      role="img"
+      aria-label={`${name} — product image coming soon`}
+    >
+      <span class="text-2xl font-extrabold tracking-wide text-accent-strong/60">{initials}</span>
+    </div>
+  )
+}

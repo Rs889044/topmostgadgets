@@ -57,8 +57,9 @@ every session; update its session log before ending every session).
 
 ## Conventions
 
-- Small, reviewable commits; **batch pushes** (every push to `master` = production deploy).
-  Push once per session/feature after `npm run qa` is green — never per commit.
+- **Claude never commits or pushes** (Rajat's rule, 2026-07-04): finish work, get
+  `npm run qa` green, leave the working tree for Rajat to review, commit and push
+  manually. Every push to `master` = production deploy once Cloudflare is connected.
 - Every session ends by updating `docs/ROADMAP.md` (status + session log).
 - Substantive content edits bump the item's `lastUpdated` field; builds never auto-stamp dates.
 

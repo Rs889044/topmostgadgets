@@ -2,8 +2,10 @@
 import { SITE_NAME, TAGLINE } from '../lib/site';
 
 const explore = [
-  { name: 'About', href: '/about/' },
+  { name: 'All best-of lists', href: '/best/' },
+  { name: 'Comparisons', href: '/compare/' },
   { name: 'How we rank', href: '/how-we-rank/' },
+  { name: 'About', href: '/about/' },
   { name: 'Contact', href: '/contact/' },
 ];
 const legal = [
@@ -22,7 +24,7 @@ const year = new Date().getFullYear();
       <p class="mt-3 text-xs text-ink-muted">
         Some links on this site may be affiliate links: if you buy through them we may earn a
         commission at no extra cost to you. See our
-        <a href="/affiliate-disclosure/" class="underline hover:text-accent-strong">affiliate disclosure</a>.
+        {' '}<a href="/affiliate-disclosure/" class="underline hover:text-accent-strong">affiliate disclosure</a>.
       </p>
     </div>
     <nav aria-label="Explore">

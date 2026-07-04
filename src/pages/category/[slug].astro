@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ListCard from '../../components/ListCard.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { engine, listsForCategory, type ListDef } from '../../lib/liveset';
+import { rankProducts, type Product } from '../../lib/ranking';
+import { CATEGORIES, type CategorySlug } from '../../lib/taxonomy';
+
+export async function getStaticPaths() {
+  const { categoriesLive, current } = await engine();
+  return Promise.all(
+    categoriesLive.map(async (c) => ({
+      params: { slug: c.slug },
+      props: {
+        category: c.slug,
+        lists: await listsForCategory(c.slug),
+        products: rankProducts(current.filter((p) => p.data.category === c.slug)),
+      },
+    })),
+  );
+}
+
+interface Props {
+  category: CategorySlug;
+  lists: ListDef[];
+  products: Product[];
+}
+const { category, lists, products } = Astro.props;
+const meta = CATEGORIES[category];
+const year = new Date().getFullYear();
+const bandLists = lists.filter((l) => l.kind === 'band');
+const comboLists = lists.filter((l) => l.kind !== 'band');
+---
+
+<BaseLayout
+  title={`Best ${meta.name} in India (${year}) — All Our Ranked Lists`}
+  description={`Every ${meta.singular} list we publish: ${lists.length} ranked lists across price bands and use cases, plus all ${products.length} ${meta.plural} we've researched.`}
+>
+  <Breadcrumbs items={[{ name: meta.name }]} />
+  <div class="mx-auto max-w-5xl px-4 py-8">
+    <h1 class="text-3xl font-bold tracking-tight">Best {meta.name} in India</h1>
+    <p class="mt-3 max-w-2xl leading-7 text-ink-muted">
+      {products.length} {meta.plural} researched and ranked across {lists.length} lists —
+      by budget, features and use case. Research-based picks; commissions never affect rankings.
+    </p>
+
+    <section class="mt-8" aria-labelledby="bands-heading">
+      <h2 id="bands-heading" class="text-xl font-bold tracking-tight">By budget</h2>
+      <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {bandLists.map((l) => <ListCard list={l} />)}
+      </div>
+    </section>
+
+    {comboLists.length > 0 && (
+      <section class="mt-10" aria-labelledby="combos-heading">
+        <h2 id="combos-heading" class="text-xl font-bold tracking-tight">By feature & use case</h2>
+        <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {comboLists.map((l) => <ListCard list={l} />)}
+        </div>
+      </section>
+    )}
+
+    <section class="mt-10" aria-labelledby="all-heading">
+      <h2 id="all-heading" class="text-xl font-bold tracking-tight">All {meta.plural} we've ranked</h2>
+      <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {products.map((p) => <ProductCard product={p} compact />)}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

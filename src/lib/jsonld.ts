@@ -71,7 +71,7 @@ export function productNode(p: {
   name: string;
   description: string;
   brand: string;
-  imagePath: string;
+  imagePath?: string | undefined;
 }): JsonLd {
   return {
     '@context': CONTEXT,
@@ -79,7 +79,7 @@ export function productNode(p: {
     name: p.name,
     description: p.description,
     brand: { '@type': 'Brand', name: p.brand },
-    image: absoluteUrl(p.imagePath),
+    ...(p.imagePath ? { image: absoluteUrl(p.imagePath) } : {}),
   };
 }
 

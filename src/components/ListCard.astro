@@ -1,0 +1,19 @@
+---
+/** Link card for a live list (hubs, /best index, related-lists sections). */
+import type { ListDef } from '../lib/liveset';
+
+interface Props {
+  list: ListDef;
+}
+const { list } = Astro.props;
+const top = list.items.slice(0, 3).map((p) => p.data.name);
+---
+
+<a
+  href={`/best/${list.slug}/`}
+  class="block rounded-card border border-line bg-surface p-4 shadow-card transition-shadow hover:shadow-card-hover"
+>
+  <p class="font-bold leading-snug">Best {list.label}</p>
+  <p class="mt-1 text-xs text-ink-muted">{list.items.length} ranked picks</p>
+  <p class="mt-2 line-clamp-2 text-xs leading-5 text-ink-muted">{top.join(' · ')}</p>
+</a>

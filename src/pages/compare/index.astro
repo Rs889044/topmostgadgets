@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { engine } from '../../lib/liveset';
+import { CATEGORIES } from '../../lib/taxonomy';
+
+const { comparePairs } = await engine();
+const year = new Date().getFullYear();
+---
+
+<BaseLayout
+  title={`All Comparisons (${year}) — Topmost Gadgets`}
+  description={`Every head-to-head comparison we've published: ${comparePairs.length} matchups with side-by-side specs and honest verdicts on which to buy.`}
+>
+  <Breadcrumbs items={[{ name: 'Compare' }]} />
+  <div class="mx-auto max-w-4xl px-4 py-8">
+    <h1 class="text-3xl font-bold tracking-tight">Head-to-head comparisons</h1>
+    <p class="mt-3 max-w-2xl leading-7 text-ink-muted">
+      Verdict-first comparisons of products people genuinely cross-shop — {comparePairs.length} so far.
+    </p>
+    <ul class="mt-6 grid gap-3 sm:grid-cols-2">
+      {comparePairs.map((pair) => (
+        <li>
+          <a
+            href={`/compare/${pair.slug}/`}
+            class="block rounded-card border border-line bg-surface p-4 shadow-card transition-shadow hover:shadow-card-hover"
+          >
+            <p class="font-bold leading-snug">{pair.a.data.name} <span class="text-ink-muted">vs</span> {pair.b.data.name}</p>
+            <p class="mt-1 text-xs text-ink-muted">{CATEGORIES[pair.a.data.category].name} · verdict + side-by-side specs</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</BaseLayout>

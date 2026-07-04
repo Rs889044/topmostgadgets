@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import ListCard from '../../components/ListCard.astro';
+import FaqBlock from '../../components/FaqBlock.astro';
+import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
+import {
+  engine,
+  listAutoFaq,
+  listDescription,
+  listIntro,
+  listLastUpdated,
+  listTitle,
+  listsForCategory,
+  type ListDef,
+} from '../../lib/liveset';
+import { itemList, faqPage, person } from '../../lib/jsonld';
+import { CATEGORIES, USE_CASES, type UseCaseSlug } from '../../lib/taxonomy';
+import { AUTHOR_NAME } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const { lists } = await engine();
+  return lists.map((list) => ({ params: { combo: list.slug }, props: { list } }));
+}
+
+interface Props {
+  list: ListDef;
+}
+const { list } = Astro.props;
+const category = CATEGORIES[list.category];
+const faqs = listAutoFaq(list);
+const related = (await listsForCategory(list.category)).filter((l) => l.slug !== list.slug).slice(0, 6);
+const updated = listLastUpdated(list);
+const title = listTitle(list);
+const h1 = title;
+---
+
+<BaseLayout
+  title={title}
+  description={listDescription(list)}
+  jsonLd={[
+    itemList(list.items.map((p) => ({ name: p.data.name, path: `/product/${p.id}/` }))),
+    faqPage(faqs),
+    person(),
+  ]}
+>
+  <Breadcrumbs
+    items={[{ name: category.name, path: `/category/${list.category}/` }, { name: `Best ${list.label}` }]}
+  />
+  <div class="mx-auto max-w-4xl px-4 py-8">
+    <h1 class="text-3xl font-bold tracking-tight">{h1}</h1>
+    <p class="mt-2 text-xs text-ink-muted">
+      By {AUTHOR_NAME} · Last updated <time datetime={updated}>{updated}</time> · research-based ranking
+    </p>
+    <p class="mt-4 leading-7 text-ink-muted">{listIntro(list)}</p>
+
+    <div class="mt-5">
+      <AffiliateDisclosure />
+    </div>
+
+    <ol class="mt-8 space-y-6" aria-label={`Ranked list: best ${list.label}`}>
+      {list.items.map((p, i) => (
+        <li>
+          <ProductCard product={p} rank={i + 1} showWhy />
+        </li>
+      ))}
+    </ol>
+
+    <section class="mt-12" aria-labelledby="top-picks-heading">
+      <h2 id="top-picks-heading" class="text-xl font-bold tracking-tight">Top picks at a glance</h2>
+      <div class="mt-4 overflow-x-auto rounded-card border border-line bg-surface shadow-card">
+        <table class="w-full min-w-[520px] text-left text-sm">
+          <thead>
+            <tr class="border-b border-line text-xs uppercase tracking-wide text-ink-muted">
+              <th scope="col" class="px-4 py-3">Pick</th>
+              <th scope="col" class="px-4 py-3">Key specs</th>
+              <th scope="col" class="px-4 py-3">Best for</th>
+            </tr>
+          </thead>
+          <tbody>
+            {list.items.slice(0, 3).map((p, i) => (
+              <tr class="border-b border-line last:border-0 align-top">
+                <th scope="row" class="px-4 py-3 font-semibold">
+                  #{i + 1}{' '}
+                  <a href={`/product/${p.id}/`} class="text-accent-strong hover:underline">{p.data.name}</a>
+                </th>
+                <td class="px-4 py-3 text-ink-muted">{p.data.keySpecChips.join(' · ')}</td>
+                <td class="px-4 py-3 text-ink-muted">{p.data.useCases.map((u) => USE_CASES[u as UseCaseSlug]).join(', ')}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="mt-12">
+      <FaqBlock faqs={faqs} />
+    </div>
+
+    {related.length > 0 && (
+      <section class="mt-12" aria-labelledby="related-heading">
+        <h2 id="related-heading" class="text-xl font-bold tracking-tight">Related lists</h2>
+        <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {related.map((l) => <ListCard list={l} />)}
+        </div>
+      </section>
+    )}
+  </div>
+</BaseLayout>

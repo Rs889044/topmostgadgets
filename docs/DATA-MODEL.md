@@ -75,13 +75,20 @@ internal-link components consume it. Products with `status != 'current'` are exc
 from all "best" lists automatically (their product pages stay live with a successor
 banner).
 
-## Ranking (honest default — shown on /how-we-rank)
+## Ranking (implemented in `src/lib/ranking.ts` — shown on /how-we-rank)
 
-Within a list: `rank = editorialScore (research-based) + recency bonus (modelYear) +
-value fit for the list's band/use-case`. Deterministic, computed at build; flagship
-lists may pin a hand-ordered top 3 via editorial override files in
-`src/content/lists/`. We never rank by commission. Exact weights are decided in
-Phase 3 and documented here + on /how-we-rank.
+`rankScore = editorialScore (0–10, research-based, published on product pages)
++ 0.2 × years-within-last-3 (recency bonus, max +0.6 for current-year models)`.
+Ties break by editorialScore, then name (deterministic builds). We never rank by
+commission. Editorial override files (pinning a hand-ordered top 3 for flagship
+lists via `src/content/lists/`) are a Phase 5 addition.
+
+**Band semantics are cumulative**: "under-20000" lists include every cheaper band's
+products too (that's how buyers search); `flagship`/`premium` match only themselves.
+Combos hang off a live parent band list, need ≥4 items, and are skipped if their item
+set duplicates any earlier list in the category (band > feature > use case > brand
+priority). Compare pairs are curated in `src/lib/compare-pairs.ts` — never exhaustive.
+Alternatives = same category within ±1 band, top 6 by rank, ≥4 required.
 
 ## Slugs
 

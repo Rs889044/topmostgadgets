@@ -1,0 +1,132 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import BuyButtons from '../../components/BuyButtons.astro';
+import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
+import FaqBlock from '../../components/FaqBlock.astro';
+import ProductImage from '../../components/ProductImage.astro';
+import { engine } from '../../lib/liveset';
+import { rankScore, type Product } from '../../lib/ranking';
+import { faqPage, itemList, person } from '../../lib/jsonld';
+import { AUTHOR_NAME } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const { comparePairs } = await engine();
+  return comparePairs.map((pair) => ({ params: { pair: pair.slug }, props: { a: pair.a, b: pair.b } }));
+}
+
+interface Props {
+  a: Product;
+  b: Product;
+}
+const { a, b } = Astro.props;
+const year = new Date().getFullYear();
+const winner = rankScore(a) >= rankScore(b) ? a : b;
+const loser = winner.id === a.id ? b : a;
+
+const full = `${a.data.name} vs ${b.data.name}: Which Should You Buy? (${year})`;
+const title = full.length <= 65 ? full : `${a.data.name} vs ${b.data.name} (${year})`;
+const description = `${a.data.name} vs ${b.data.name} — side-by-side specs, the real differences, and an honest verdict on which one to buy.`;
+
+const specKeys = [...new Set([...Object.keys(a.data.specs), ...Object.keys(b.data.specs)])];
+const updated = a.data.lastUpdated > b.data.lastUpdated ? a.data.lastUpdated : b.data.lastUpdated;
+
+const faqs = [
+  {
+    q: `Is the ${a.data.name} better than the ${b.data.name}?`,
+    a: `On our research-based scores the ${winner.data.name} comes out ahead (${winner.data.editorialScore.toFixed(1)} vs ${loser.data.editorialScore.toFixed(1)}), but the right pick depends on you: ${loser.data.whoFor}`,
+  },
+  ...(a.data.modelYear !== b.data.modelYear
+    ? [
+        {
+          q: `Which is newer, the ${a.data.name} or the ${b.data.name}?`,
+          a: `The ${(a.data.modelYear > b.data.modelYear ? a : b).data.name} is the newer model (${Math.max(a.data.modelYear, b.data.modelYear)} vs ${Math.min(a.data.modelYear, b.data.modelYear)}).`,
+        },
+      ]
+    : []),
+  {
+    q: 'How did we compare them?',
+    a: 'Research-based comparison of official manufacturer specifications, value for money and service reputation — we have not lab-tested these devices, and commissions never influence verdicts.',
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  jsonLd={[
+    itemList([a, b].map((p) => ({ name: p.data.name, path: `/product/${p.id}/` }))),
+    faqPage(faqs),
+    person(),
+  ]}
+>
+  <Breadcrumbs items={[{ name: 'Compare', path: '/compare/' }, { name: `${a.data.name} vs ${b.data.name}` }]} />
+  <div class="mx-auto max-w-4xl px-4 py-8">
+    <h1 class="text-3xl font-bold tracking-tight">{a.data.name} vs {b.data.name}</h1>
+    <p class="mt-2 text-xs text-ink-muted">
+      By {AUTHOR_NAME} · Last updated <time datetime={updated}>{updated}</time> · research-based comparison
+    </p>
+
+    <div class="mt-5 rounded-card border border-line bg-accent-soft/60 p-5">
+      <h2 class="font-bold">Verdict first</h2>
+      <p class="mt-2 text-sm leading-6">
+        Our research score favours the <strong>{winner.data.name}</strong>
+        ({winner.data.editorialScore.toFixed(1)} vs {loser.data.editorialScore.toFixed(1)}).
+        <strong> Get the {a.data.name} if:</strong> {a.data.whoFor}
+        <strong> Get the {b.data.name} if:</strong> {b.data.whoFor}
+      </p>
+    </div>
+
+    <div class="mt-6 grid grid-cols-2 gap-4">
+      {[a, b].map((p) => (
+        <div class="rounded-card border border-line bg-surface p-4 text-center shadow-card">
+          <ProductImage name={p.data.name} image={p.data.image} />
+          <h2 class="mt-3 text-sm font-bold leading-snug">
+            <a href={`/product/${p.id}/`} class="hover:text-accent-strong hover:underline">{p.data.name}</a>
+          </h2>
+          <p class="mt-1 text-xs text-ink-muted">{p.data.keySpecChips.join(' · ')}</p>
+        </div>
+      ))}
+    </div>
+
+    <section class="mt-10" aria-labelledby="table-heading">
+      <h2 id="table-heading" class="text-xl font-bold tracking-tight">Side-by-side specifications</h2>
+      <div class="mt-4 overflow-x-auto rounded-card border border-line bg-surface shadow-card">
+        <table class="w-full min-w-[560px] text-left text-sm">
+          <thead>
+            <tr class="border-b border-line text-xs uppercase tracking-wide text-ink-muted">
+              <th scope="col" class="sticky left-0 bg-surface px-4 py-3">Spec</th>
+              <th scope="col" class="px-4 py-3">{a.data.name}</th>
+              <th scope="col" class="px-4 py-3">{b.data.name}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {specKeys.map((k) => (
+              <tr class="border-b border-line last:border-0 align-top">
+                <th scope="row" class="sticky left-0 w-36 bg-surface px-4 py-2.5 font-semibold">{k}</th>
+                <td class="px-4 py-2.5 text-ink-muted">{a.data.specs[k] ?? 'Not specified'}</td>
+                <td class="px-4 py-2.5 text-ink-muted">{b.data.specs[k] ?? 'Not specified'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mt-10 space-y-4" aria-label="Check prices">
+      <AffiliateDisclosure />
+      <div class="grid gap-4 sm:grid-cols-2">
+        {[a, b].map((p) => (
+          <div class="rounded-card border border-line bg-surface p-4 shadow-card">
+            <p class="mb-3 text-sm font-semibold">{p.data.name}</p>
+            <BuyButtons name={p.data.name} retailers={p.data.retailers} size="sm" />
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <div class="mt-10">
+      <FaqBlock faqs={faqs} />
+    </div>
+  </div>
+</BaseLayout>

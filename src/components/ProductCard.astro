@@ -1,0 +1,61 @@
+---
+/**
+ * Product card for ranked lists, hubs and alternatives grids.
+ * rank + whyLine render on ranked lists; compact mode for hub grids.
+ */
+import type { Product } from '../lib/ranking';
+import ProductImage from './ProductImage.astro';
+import BuyButtons from './BuyButtons.astro';
+
+interface Props {
+  product: Product;
+  rank?: number;
+  showWhy?: boolean;
+  compact?: boolean;
+}
+const { product, rank, showWhy = false, compact = false } = Astro.props;
+const d = product.data;
+const href = `/product/${product.id}/`;
+---
+
+<article class="relative rounded-card border border-line bg-surface p-4 shadow-card transition-shadow hover:shadow-card-hover sm:p-5">
+  {
+    rank !== undefined && (
+      <span class="absolute -top-3 left-4 rounded-full bg-accent px-2.5 py-0.5 text-xs font-bold text-white shadow-card">
+        #{rank}
+      </span>
+    )
+  }
+  <div class={compact ? '' : 'sm:flex sm:gap-5'}>
+    <div class={compact ? '' : 'sm:w-40 sm:shrink-0'}>
+      <ProductImage name={d.name} image={d.image} />
+    </div>
+    <div class="mt-3 flex-1 sm:mt-0">
+      <h3 class="text-base font-bold leading-snug">
+        <a href={href} class="hover:text-accent-strong hover:underline">{d.name}</a>
+      </h3>
+      <ul class="mt-2 flex flex-wrap gap-1.5" aria-label="Key specs">
+        {d.keySpecChips.map((c) => (
+          <li class="rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent-strong">{c}</li>
+        ))}
+      </ul>
+      {showWhy && d.pros[0] && (
+        <p class="mt-2.5 text-sm leading-6 text-ink-muted">
+          <strong class="font-semibold text-ink">Why it made the list:</strong> {d.pros[0]}.
+        </p>
+      )}
+      {!compact && (
+        <div class="mt-3 grid gap-1 text-xs leading-5 text-ink-muted sm:grid-cols-2">
+          <p><span aria-hidden="true" class="text-green-700">✔</span> {d.pros[1] ?? d.pros[0]}</p>
+          <p><span aria-hidden="true" class="text-red-700">✘</span> {d.cons[0]}</p>
+        </div>
+      )}
+      <div class="mt-4 flex flex-wrap items-center gap-2.5">
+        <BuyButtons name={d.name} retailers={d.retailers} size="sm" />
+        <a href={href} class="text-xs font-semibold text-accent-strong underline-offset-2 hover:underline">
+          Full details →
+        </a>
+      </div>
+    </div>
+  </div>
+</article>

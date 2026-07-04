@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { engine } from '../../lib/liveset';
+import type { Product } from '../../lib/ranking';
+import { CATEGORIES, type CategorySlug } from '../../lib/taxonomy';
+
+export async function getStaticPaths() {
+  const { brandHubs } = await engine();
+  return brandHubs.map((hub) => ({ params: { slug: hub.slug }, props: { name: hub.name, products: hub.products } }));
+}
+
+interface Props {
+  name: string;
+  products: Product[];
+}
+const { name, products } = Astro.props;
+const year = new Date().getFullYear();
+const byCategory = new Map<CategorySlug, Product[]>();
+for (const p of products) {
+  byCategory.set(p.data.category, [...(byCategory.get(p.data.category) ?? []), p]);
+}
+---
+
+<BaseLayout
+  title={`Best ${name} Products in India (${year}) — Ranked Picks`}
+  description={`All ${products.length} ${name} products we've researched and ranked, with honest pros, cons and who each one suits. No paid placements.`}
+>
+  <Breadcrumbs items={[{ name }]} />
+  <div class="mx-auto max-w-5xl px-4 py-8">
+    <h1 class="text-3xl font-bold tracking-tight">Best {name} products we recommend</h1>
+    <p class="mt-3 max-w-2xl leading-7 text-ink-muted">
+      {products.length} {name} products, ranked by our research-based score. We're independent —
+      {name} doesn't pay for placement, and commissions never affect positions.
+    </p>
+    {[...byCategory.entries()].map(([cat, items]) => (
+      <section class="mt-8" aria-label={`${name} ${CATEGORIES[cat].plural}`}>
+        <h2 class="text-xl font-bold tracking-tight">
+          <a href={`/category/${cat}/`} class="hover:text-accent-strong hover:underline">{CATEGORIES[cat].name}</a>
+        </h2>
+        <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {items.map((p) => <ProductCard product={p} compact />)}
+        </div>
+      </section>
+    ))}
+  </div>
+</BaseLayout>

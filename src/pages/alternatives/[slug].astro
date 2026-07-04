@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
+import { engine } from '../../lib/liveset';
+import { itemList, person } from '../../lib/jsonld';
+import { CATEGORIES } from '../../lib/taxonomy';
+import type { Product } from '../../lib/ranking';
+import { AUTHOR_NAME } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const { alternatives } = await engine();
+  return alternatives.map(({ anchor, alts }) => ({ params: { slug: anchor.id }, props: { anchor, alts } }));
+}
+
+interface Props {
+  anchor: Product;
+  alts: Product[];
+}
+const { anchor, alts } = Astro.props;
+const d = anchor.data;
+const category = CATEGORIES[d.category];
+const year = new Date().getFullYear();
+const title = `Best ${d.name} Alternatives (${year})`;
+const description = `${alts.length} strong alternatives to the ${d.name}, ranked — with pros, cons and exactly when to pick each one instead.`;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  jsonLd={[itemList(alts.map((p) => ({ name: p.data.name, path: `/product/${p.id}/` }))), person()]}
+>
+  <Breadcrumbs
+    items={[
+      { name: category.name, path: `/category/${d.category}/` },
+      { name: d.name, path: `/product/${anchor.id}/` },
+      { name: 'Alternatives' },
+    ]}
+  />
+  <div class="mx-auto max-w-4xl px-4 py-8">
+    <h1 class="text-3xl font-bold tracking-tight">Best {d.name} alternatives</h1>
+    <p class="mt-2 text-xs text-ink-muted">By {AUTHOR_NAME} · research-based ranking</p>
+    <p class="mt-4 max-w-2xl leading-7 text-ink-muted">
+      The <a href={`/product/${anchor.id}/`} class="text-accent-strong underline">{d.name}</a> is a
+      strong pick, but it isn't for everyone: {d.whoNot.charAt(0).toLowerCase() + d.whoNot.slice(1)}
+      Here are the {alts.length} alternatives we'd shortlist instead, ranked by our research-based score.
+    </p>
+
+    <div class="mt-5">
+      <AffiliateDisclosure />
+    </div>
+
+    <ol class="mt-8 space-y-6" aria-label={`Alternatives to ${d.name}`}>
+      {alts.map((p, i) => (
+        <li>
+          <ProductCard product={p} rank={i + 1} showWhy />
+        </li>
+      ))}
+    </ol>
+  </div>
+</BaseLayout>

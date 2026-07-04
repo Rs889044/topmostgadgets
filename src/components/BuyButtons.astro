@@ -1,0 +1,35 @@
+---
+/**
+ * "Check price" retailer buttons — links built ONLY via lib/affiliate.ts
+ * (env-gated IDs, honest search-URL fallback). No prices, ever.
+ */
+import { retailLinks, RETAIL_REL } from '../lib/affiliate';
+
+interface Props {
+  name: string;
+  retailers?: { amazon?: string; flipkart?: string; croma?: string } | undefined;
+  size?: 'sm' | 'md';
+}
+const { name, retailers, size = 'md' } = Astro.props;
+const links = retailLinks({ name, retailers });
+const base =
+  size === 'sm'
+    ? 'rounded-md px-3 py-1.5 text-xs font-semibold'
+    : 'rounded-lg px-4 py-2.5 text-sm font-semibold';
+---
+
+<div class="flex flex-wrap gap-2">
+  {
+    links.map((l) => (
+      <a
+        href={l.href}
+        rel={RETAIL_REL}
+        target="_blank"
+        class={`${base} inline-flex items-center gap-1.5 text-white shadow-card hover:opacity-90 ${l.retailer === 'amazon' ? 'bg-ink' : 'bg-accent'}`}
+      >
+        {l.label}
+        <span aria-hidden="true" class="text-[0.85em]">↗</span>
+      </a>
+    ))
+  }
+</div>

@@ -1,23 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ListCard from '../components/ListCard.astro';
 import { webSite, organization } from '../lib/jsonld';
+import { engine } from '../lib/liveset';
+import { CATEGORIES, type CategorySlug } from '../lib/taxonomy';
 
-// Category grid, list carousels etc. land in Phase 3 when those pages exist
-// (live-set rule: never link to a page that isn't generated).
-const pillars = [
-  {
-    title: 'Honest verdicts',
-    body: 'Clear pros and cons, and who should skip a product — research-based, never pretend lab tests.',
-  },
-  {
-    title: 'Budget-first lists',
-    body: 'Best picks by real Indian budgets: under ₹15,000 phones, under ₹60,000 gaming laptops, and more.',
-  },
-  {
-    title: 'Jargon-free guides',
-    body: 'AC tonnage, OLED vs QLED, front load vs top load — explained in plain English before you spend.',
-  },
-];
+const { lists, categoriesLive, current } = await engine();
+const liveSlugs = new Set(categoriesLive.map((c) => c.slug));
+const featured = lists.filter((l) => l.kind === 'band').slice(0, 6);
+const comingSoon = (Object.keys(CATEGORIES) as CategorySlug[]).filter((c) => !liveSlugs.has(c));
 ---
 
 <BaseLayout
@@ -25,40 +16,72 @@ const pillars = [
   description="Research-based Top 10 lists, comparisons and buying guides for mobiles, laptops, TVs and home appliances in India. Honest picks, clear pros and cons, no hype."
   jsonLd={[webSite(), organization()]}
 >
-  <section class="mx-auto max-w-6xl px-4 pt-16 pb-12 text-center sm:pt-24">
+  <section class="mx-auto max-w-6xl px-4 pt-14 pb-10 text-center sm:pt-20">
     <h1 class="mx-auto max-w-2xl text-4xl font-extrabold tracking-tight sm:text-5xl">
       Find the right gadget for your budget — <span class="text-accent">honestly.</span>
     </h1>
     <p class="mx-auto mt-5 max-w-xl text-lg text-ink-muted">
-      Research-based best-of lists, comparisons and jargon-free buying guides for
-      gadgets, electronics and home appliances in India. Launching soon.
+      {current.length} products researched and ranked into {lists.length} best-of lists.
+      Clear pros and cons, who each pick suits — and who should skip it.
     </p>
     <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-      <a
-        href="/how-we-rank/"
-        class="rounded-lg bg-accent px-5 py-2.5 font-semibold text-white shadow-card hover:bg-accent-strong"
-      >
+      <a href="/best/" class="rounded-lg bg-accent px-5 py-2.5 font-semibold text-white shadow-card hover:bg-accent-strong">
+        Browse all lists
+      </a>
+      <a href="/how-we-rank/" class="rounded-lg border border-line bg-surface px-5 py-2.5 font-semibold text-ink hover:border-accent hover:text-accent-strong">
         How we rank
       </a>
-      <a
-        href="/about/"
-        class="rounded-lg border border-line bg-surface px-5 py-2.5 font-semibold text-ink hover:border-accent hover:text-accent-strong"
-      >
-        About the site
-      </a>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pb-12" aria-labelledby="cats-heading">
+    <h2 id="cats-heading" class="text-xl font-bold tracking-tight">Browse by category</h2>
+    <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+      {categoriesLive.map((c) => (
+        <a
+          href={`/category/${c.slug}/`}
+          class="rounded-card border border-line bg-surface p-4 text-center shadow-card transition-shadow hover:shadow-card-hover"
+        >
+          <p class="font-bold">{CATEGORIES[c.slug].name}</p>
+          <p class="mt-1 text-xs text-ink-muted">{c.count} ranked</p>
+        </a>
+      ))}
+      {comingSoon.map((c) => (
+        <div class="rounded-card border border-dashed border-line p-4 text-center" aria-label={`${CATEGORIES[c].name} coming soon`}>
+          <p class="font-bold text-ink-muted/70">{CATEGORIES[c].name}</p>
+          <p class="mt-1 text-xs text-ink-muted/70">coming soon</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pb-14" aria-labelledby="featured-heading">
+    <h2 id="featured-heading" class="text-xl font-bold tracking-tight">Popular lists</h2>
+    <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {featured.map((l) => <ListCard list={l} />)}
     </div>
   </section>
 
   <section class="mx-auto max-w-6xl px-4 pb-16" aria-label="What makes Topmost Gadgets different">
     <div class="grid gap-4 sm:grid-cols-3">
-      {
-        pillars.map((p) => (
-          <div class="rounded-card border border-line bg-surface p-6 text-left shadow-card">
-            <h2 class="text-base font-bold">{p.title}</h2>
-            <p class="mt-2 text-sm leading-6 text-ink-muted">{p.body}</p>
-          </div>
-        ))
-      }
+      <div class="rounded-card border border-line bg-surface p-6 shadow-card">
+        <h2 class="text-base font-bold">Honest verdicts</h2>
+        <p class="mt-2 text-sm leading-6 text-ink-muted">
+          Clear pros and cons, and who should skip a product — research-based, never pretend lab tests.
+        </p>
+      </div>
+      <div class="rounded-card border border-line bg-surface p-6 shadow-card">
+        <h2 class="text-base font-bold">Budget-first lists</h2>
+        <p class="mt-2 text-sm leading-6 text-ink-muted">
+          Best picks by real Indian budgets: under ₹15,000 phones, under ₹3,000 earbuds, and more.
+        </p>
+      </div>
+      <div class="rounded-card border border-line bg-surface p-6 shadow-card">
+        <h2 class="text-base font-bold">No pay-to-rank</h2>
+        <p class="mt-2 text-sm leading-6 text-ink-muted">
+          Commissions and brands never influence positions. The same score appears on every product page.
+        </p>
+      </div>
     </div>
   </section>
 </BaseLayout>

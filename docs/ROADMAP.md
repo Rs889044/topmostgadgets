@@ -3,7 +3,7 @@
 **This file is the memory between sessions.** Read it first; update status + session log
 before ending every session. Full brief: `PROJECT-BRIEF.md`. Rules: `CLAUDE.md`.
 
-## Status: Phase 2 in progress (schema + taxonomy done; catalog 27/~120)
+## Status: Phase 3 complete (engine + all routes live, 107 pages) — catalog tranches continue
 
 - [x] **Phase 0 — Docs + scaffold** (2026-07-03)
   - [x] CLAUDE.md + all docs/ (PRD, ARCHITECTURE, DATA-MODEL, DATA-SOURCES, AFFILIATE,
@@ -31,8 +31,12 @@ before ending every session. Full brief: `PROJECT-BRIEF.md`. Rules: `CLAUDE.md`.
   - [ ] Image-sourcing pass (manufacturer press images + imageSource provenance)
   - [ ] Pre-launch verification pass: re-verify specs + price bands against
         manufacturer India pages (REQUIRED before lists go public — see DATA-MODEL)
-- [ ] **Phase 3 — Engine**: tagging → live set → all routes (best/hub/product/compare/
-      alternatives + index hubs), honest ranking (document in DATA-MODEL + /how-we-rank)
+- [x] **Phase 3 — Engine** (2026-07-04): `lib/liveset.ts` (single live set feeding
+      getStaticPaths AND internal links; cumulative bands; combo thresholds + duplicate-set
+      guard), `lib/ranking.ts` (score + recency, documented), `lib/affiliate.ts` (env-gated,
+      search-URL fallback), curated `compare-pairs.ts`; routes: /best (+24 lists),
+      /product ×27, /category ×2, /brand ×7, /compare ×10 (+index), /alternatives ×27,
+      upgraded homepage + nav. 107 pages, QA green.
 - [ ] **Phase 4 — SEO**: validate-seo per-pattern JSON-LD rules, segmented sitemaps +
       real-lastmod policy, internal-linking pass, RSS, llms.txt, image-SEO pass
 - [ ] **Phase 5 — Content**: flagship intros + FAQs, explainer pillars, author bio +
@@ -55,6 +59,29 @@ before ending every session. Full brief: `PROJECT-BRIEF.md`. Rules: `CLAUDE.md`.
   segmented sitemaps + IndexNow.
 
 ## Session log
+
+### 2026-07-04 — Session 4: Phase 3 (engine + all routes)
+- **New convention: Claude no longer commits/pushes — Rajat does both manually**
+  (CLAUDE.md updated). This session's work is uncommitted in the working tree.
+- Engine: liveset (cumulative band semantics, MIN_BAND=5/MIN_COMBO=4/MIN_ALTS=4,
+  duplicate-item-set guard so near-identical combos are skipped), ranking
+  (editorialScore + recency ≤+0.6, on /how-we-rank + DATA-MODEL), affiliate link
+  builder (env-gated tags, honest search-URL fallback, rel=sponsored nofollow noopener),
+  10 curated compare pairs.
+- Routes shipped: 24 /best lists (incl. combos like 6000mah-battery-phones-under-15000,
+  anc-earbuds-under-3000, phones-for-family-under-20000), /best + /compare indexes,
+  27 products, 27 alternatives, 10 compares, 2 category hubs, 7 brand hubs, homepage
+  with live category tiles (unlinked "coming soon" for empty categories). 107 pages.
+- Components: ProductCard (rank badge/chips/why-line/buy CTAs), BuyButtons,
+  AffiliateDisclosure, FaqBlock, ListCard, ProductImage (reserved-space placeholder).
+- Lists render byline + real "Last updated" (= newest item lastUpdated), fact-composed
+  intros, auto-FAQ from list data, top-3 mini table, related lists.
+- Fixed during visual QA: Astro whitespace collapse around inline links ("rankand"),
+  FAQ singular/plural grammar, use-case labels in mini-table.
+- QA green: astro check 0/0, build 107 pages, validate-seo 107 OK / 0 warnings.
+- **Next**: Rajat reviews + commits/pushes. Then Phase 2 tranches 2–3 (smartwatches,
+  power banks, TVs, then appliances) — every new product auto-joins lists; or start
+  Phase 4 SEO hardening (per-pattern validate-seo rules, segmented sitemaps, llms.txt).
 
 ### 2026-07-04 — Session 3: Phase 2 (part 1)
 - Contact email: Rajat confirmed interim address **r2s889044@gmail.com** (deliberate
