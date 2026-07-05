@@ -24,6 +24,35 @@ change to this policy.
 - Availability claims.
 - Specs we could not verify on a manufacturer source → show "not specified".
 
+## Images: the tiered strategy (implemented 2026-07-04)
+
+Product images come from free/licensed sources ONLY — never retailer scraping/hotlinking.
+Three tiers, best-available wins:
+
+1. **Wikimedia Commons** (`scripts/fetch-images.ts`, `npm run fetch-images`) — genuinely
+   free-licensed (CC0/PD/CC-BY/CC-BY-SA) images with a real API. **Coverage of budget
+   Indian gadgets is poor** (~1 in 9 of the first catalog got a confident, correct match);
+   good for iconic flagships, thin for mid-range phones/earbuds/appliances. The script is
+   guarded HARD because Commons search returns false matches (a highway, the "Pro" variant,
+   a different phone entirely): brand-token + model-number + variant-word (`pro/ultra/plus/
+   lite/fe…`) checks, license allowlist, ≥0.6 name-token match, and a **manual approval
+   step** — dry run writes `scripts/.image-candidates.json`, a human verifies each against
+   its Commons page, only `approved:true` rows download. Nothing auto-applies. CC-BY/BY-SA
+   attribution is stored, rendered as an image credit, and listed on `/image-credits`
+   (Zod fails the build if attribution is missing).
+2. **Manufacturer press images** — added by hand, license `"press"`, no attribution line.
+   Highest quality + fully clean; realistic for the top ~150 traffic products.
+3. **Branded-initials placeholder** — the default. CLS-safe, looks intentional. A page
+   with a placeholder is NOT a broken page.
+
+**Amazon PA-API** (best source — licensed images + structured specs in one call) unlocks
+only after the Associates account earns 3 qualifying sales; a fetch-script slots into the
+same `image` schema then (see below). This is the real long-term answer at 1000+ products.
+
+**Key point for scale:** don't block launch or list quality on images. Traffic comes from
+list pages ("best phone under 15000"), which rank fine with placeholders; images improve
+CTR/polish but are not a ranking factor. Source images opportunistically, PA-API in bulk later.
+
 ## Future: official APIs (post-qualification)
 
 Once affiliate accounts are approved and meet API thresholds (Amazon PA-API requires

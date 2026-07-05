@@ -1,0 +1,37 @@
+{
+  "name": "Samsung Galaxy S24 Ultra",
+  "category": "mobiles",
+  "brand": "samsung",
+  "modelYear": 2024,
+  "status": "current",
+  "lastUpdated": "2026-07-04",
+  "specs": {
+    "Display": "6.8-inch QHD+ Dynamic AMOLED 2X, 120Hz, flat, anti-reflective",
+    "Processor": "Snapdragon 8 Gen 3 for Galaxy",
+    "RAM / Storage": "12GB with 256GB/512GB/1TB",
+    "Rear camera": "200MP main + 12MP ultrawide + 50MP 5x periscope + 10MP 3x telephoto",
+    "Front camera": "12MP",
+    "Battery": "5,000mAh",
+    "Charging": "45W wired, 15W wireless",
+    "Build": "Titanium frame, Gorilla Armor glass, IP68",
+    "Extras": "Built-in S Pen; 7 years of OS + security updates"
+  },
+  "keySpecChips": ["200MP camera", "S Pen", "7 OS updates"],
+  "pros": [
+    "The most versatile camera system here — dual telephoto plus 200MP main",
+    "Outstanding, ultra-bright anti-reflective display",
+    "Built-in S Pen no rival offers",
+    "Class-leading 7 years of OS updates and a titanium IP68 build"
+  ],
+  "cons": [
+    "Very large and heavy — not for one-handed use",
+    "Premium flagship pricing",
+    "45W charging is only mid-pack among Android flagships"
+  ],
+  "whoFor": "Power users who want the do-everything Android flagship: best-in-class cameras, the S Pen, a huge bright screen and the longest Android update promise.",
+  "whoNot": "Anyone who wants a compact, light phone or the fastest charging — this is a large device with moderate charge speeds.",
+  "editorialScore": 9.0,
+  "priceBand": "flagship",
+  "useCases": ["creators", "office"],
+  "features": ["amoled", "120hz", "ois", "telephoto", "wireless-charging", "ip68", "nfc"]
+}

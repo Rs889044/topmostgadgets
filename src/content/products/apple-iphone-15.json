@@ -1,0 +1,37 @@
+{
+  "name": "Apple iPhone 15",
+  "category": "mobiles",
+  "brand": "apple",
+  "modelYear": 2023,
+  "status": "current",
+  "lastUpdated": "2026-07-04",
+  "specs": {
+    "Display": "6.1-inch Super Retina XDR OLED, 60Hz, Dynamic Island",
+    "Processor": "Apple A16 Bionic",
+    "RAM / Storage": "6GB with 128GB/256GB/512GB",
+    "Rear camera": "48MP main + 12MP ultrawide",
+    "Front camera": "12MP TrueDepth",
+    "Battery": "Up to 20 hours video playback (Apple figure)",
+    "Charging": "Up to 20W wired, USB-C, 15W MagSafe",
+    "Build": "IP68",
+    "Software": "iOS with years of update support"
+  },
+  "keySpecChips": ["A16 Bionic", "48MP camera", "USB-C"],
+  "pros": [
+    "Still-fast A16 chip with long iOS support ahead of it",
+    "Reliable 48MP camera and great video",
+    "USB-C, Dynamic Island and a durable IP68 build",
+    "Strong resale value; often discounted now that the 16 is out"
+  ],
+  "cons": [
+    "60Hz display feels dated at this price",
+    "Slow 20W charging",
+    "No telephoto lens"
+  ],
+  "whoFor": "Buyers who want the iPhone experience and long support at a slightly lower price than the latest model, and don't care about a high-refresh screen.",
+  "whoNot": "Spec-focused buyers who want 120Hz, fast charging or zoom — an Android flagship or the 16 Pro offers more.",
+  "editorialScore": 8.3,
+  "priceBand": "flagship",
+  "useCases": ["creators", "office"],
+  "features": ["amoled", "ois", "wireless-charging", "ip68", "nfc"]
+}

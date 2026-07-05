@@ -60,6 +60,30 @@ before ending every session. Full brief: `PROJECT-BRIEF.md`. Rules: `CLAUDE.md`.
 
 ## Session log
 
+### 2026-07-04 — Session 5: Image pipeline (Wikimedia + tiers)
+- Goal reaffirmed by Rajat: maximize organic traffic → AdSense approval; feature popular
+  + latest devices for current buzz. Advised AGAINST bulk-importing 1000–2000 thin pages
+  (AdSense-rejection trigger) — instead curate ~150–250 quality products; the engine
+  multiplies them into 600–1000+ substantive list/alt/compare pages (traffic lives on
+  list pages, not product pages).
+- Built 3-tier image strategy (docs/DATA-SOURCES.md "Images"): Wikimedia Commons fetcher
+  now, manufacturer press by hand, placeholder default; PA-API for bulk later.
+- `scripts/fetch-images.ts` (`npm run fetch-images [-- --apply] [--slug=]`): Commons API,
+  license allowlist, HARD match guards (brand token + model number + variant word like
+  pro/ultra/fe + ≥0.6 token match), manual approval via `.image-candidates.json`. Schema
+  extended (license/attribution/licenseUrl); Zod fails build if CC-BY/BY-SA lacks
+  attribution. ProductImage now uses Astro <Image> (WebP, responsive, CLS 0) via
+  `lib/product-images.ts` glob resolver; renders CC credit; new /image-credits page
+  (footer-linked, noindex).
+- **Reality check**: Wikimedia coverage of budget Indian gadgets is poor. First dry run:
+  6 "matches", 5 WRONG (CMF Phone 2 Pro for CMF 1; Note 14 Pro for Note 13/14; A40/A15
+  for M15; 3a Pro for 3a) — the approval gate caught every one. Hardened matcher → only
+  cmf-phone-1 verified correct (checked its Commons page); applied that one. 26/27 stay
+  on placeholders. This is expected, not a failure — PA-API is the real scale answer.
+- QA green: 108 pages (adds /image-credits), 0 warnings. Uncommitted for Rajat.
+- **Next**: catalog tranche 2 biased to popular+latest (flagships more likely to have
+  Commons images too) — or Phase 4 SEO. Run `npm run fetch-images` after each tranche.
+
 ### 2026-07-04 — Session 4: Phase 3 (engine + all routes)
 - **New convention: Claude no longer commits/pushes — Rajat does both manually**
   (CLAUDE.md updated). This session's work is uncommitted in the working tree.

@@ -21,3 +21,6 @@ pnpm-debug.log*
 # IDE
 .vscode/
 .idea/
+
+# fetch-images working file (review artifact, not source)
+scripts/.image-candidates.json

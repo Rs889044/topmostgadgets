@@ -1,0 +1,37 @@
+{
+  "name": "Nothing Phone (2a)",
+  "category": "mobiles",
+  "brand": "nothing",
+  "modelYear": 2024,
+  "status": "current",
+  "lastUpdated": "2026-07-04",
+  "specs": {
+    "Display": "6.7-inch AMOLED, 120Hz",
+    "Processor": "MediaTek Dimensity 7200 Pro",
+    "RAM / Storage": "8GB/12GB with 128GB/256GB",
+    "Rear camera": "50MP main with OIS + 50MP ultrawide",
+    "Front camera": "32MP",
+    "Battery": "5,000mAh",
+    "Charging": "45W wired",
+    "Design": "Glyph Interface LED lighting on a transparent back",
+    "Software": "3 OS + 4 years of security updates"
+  },
+  "keySpecChips": ["Glyph lights", "AMOLED 120Hz", "Dual 50MP"],
+  "pros": [
+    "Distinctive transparent design with Glyph lighting",
+    "Clean, fluid Nothing OS with strong customisation",
+    "Dual 50MP cameras with OIS punch above the price",
+    "Bright, smooth AMOLED and dependable battery life"
+  ],
+  "cons": [
+    "Dimensity 7200 Pro is upper-midrange, not flagship-tier",
+    "No wireless charging or IP68",
+    "No telephoto lens"
+  ],
+  "whoFor": "Style-conscious buyers who want a standout design and clean software with solid cameras, without paying true-flagship money.",
+  "whoNot": "Spec-chasers who want flagship performance, wireless charging or zoom — those need a pricier phone.",
+  "editorialScore": 8.1,
+  "priceBand": "under-30000",
+  "useCases": ["creators", "students"],
+  "features": ["5g", "amoled", "120hz", "ois", "nfc"]
+}

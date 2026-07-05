@@ -1,0 +1,37 @@
+{
+  "name": "Google Pixel 9",
+  "category": "mobiles",
+  "brand": "google",
+  "modelYear": 2024,
+  "status": "current",
+  "lastUpdated": "2026-07-04",
+  "specs": {
+    "Display": "6.3-inch Actua OLED, 120Hz, up to 2700 nits peak",
+    "Processor": "Google Tensor G4",
+    "RAM / Storage": "12GB with 128GB/256GB",
+    "Rear camera": "50MP main with OIS + 48MP ultrawide",
+    "Front camera": "10.5MP",
+    "Battery": "4,700mAh",
+    "Charging": "27W wired, 15W wireless",
+    "Build": "Flat aluminium frame, IP68",
+    "Software": "7 years of OS, security and feature-drop updates"
+  },
+  "keySpecChips": ["Pixel camera", "2700-nit OLED", "7 OS updates"],
+  "pros": [
+    "Superb main and ultrawide cameras with Google's processing",
+    "Very bright, flat 120Hz OLED",
+    "Premium redesign with IP68 and 12GB RAM",
+    "7 years of updates plus the most useful on-device AI features"
+  ],
+  "cons": [
+    "Tensor G4 trails Snapdragon flagships on raw performance and efficiency",
+    "27W charging is modest for the price",
+    "No telephoto lens on the standard model"
+  ],
+  "whoFor": "Buyers who want flagship cameras, the best Android AI features and long support in a clean, compact package.",
+  "whoNot": "Performance chasers and anyone wanting optical zoom — a telephoto and stronger chip live on rival flagships.",
+  "editorialScore": 8.6,
+  "priceBand": "flagship",
+  "useCases": ["creators", "office"],
+  "features": ["amoled", "120hz", "ois", "wireless-charging", "ip68", "nfc"]
+}

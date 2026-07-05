@@ -26,15 +26,23 @@ const productSchema = z
     /** ISO date; bump ONLY on substantive edits (docs/SEO.md freshness rules). */
     lastUpdated: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
     /**
-     * Manufacturer press image (local, with provenance). Optional during catalog
-     * build-out: cards/pages render a reserved-space placeholder until sourced —
-     * never a hotlink, never a retailer image.
+     * Product image with provenance. Optional during catalog build-out: cards/pages
+     * render a reserved-space placeholder until sourced — never a hotlink, never a
+     * retailer image. Two license paths (see docs/DATA-SOURCES.md):
+     *  - manufacturer press image → license "press", no attribution rendered
+     *  - Wikimedia Commons (CC/PD) → license + attribution REQUIRED and rendered as an
+     *    image credit + listed on /image-credits. Populated by scripts/fetch-images.ts.
      */
     image: z
       .object({
         src: z.string(),
         alt: z.string().min(10),
+        /** Canonical page the image came from (manufacturer page or Commons file page). */
         imageSource: z.url(),
+        license: z.enum(['press', 'cc-by', 'cc-by-sa', 'cc0', 'public-domain']).default('press'),
+        /** Author/uploader — required for cc-by / cc-by-sa (enforced below). */
+        attribution: z.string().optional(),
+        licenseUrl: z.url().optional(),
       })
       .optional(),
     /** Ordered spec table — include only manufacturer-verifiable rows. */
@@ -89,6 +97,15 @@ const productSchema = z
     if (p.status !== 'current' && !p.successorSlug) {
       // Allowed (a product can die without a successor), but the successor banner
       // then falls back to the category hub — flag nothing.
+    }
+    // CC BY / BY-SA legally require attribution — fail the build if it's missing.
+    if (p.image && (p.image.license === 'cc-by' || p.image.license === 'cc-by-sa')) {
+      if (!p.image.attribution || !p.image.licenseUrl) {
+        ctx.addIssue({
+          code: 'custom',
+          message: `image license "${p.image.license}" requires both attribution and licenseUrl (CC attribution is mandatory).`,
+        });
+      }
     }
   });
 

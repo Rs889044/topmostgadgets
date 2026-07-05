@@ -101,7 +101,10 @@ export const FEATURES: Record<CategorySlug, Record<string, string>> = {
     amoled: 'AMOLED/OLED display',
     '120hz': '120Hz display',
     ois: 'OIS camera',
+    telephoto: 'Telephoto zoom camera',
     '6000mah': '6000mAh+ battery',
+    'wireless-charging': 'Wireless charging',
+    ip68: 'IP68 water resistance',
     nfc: 'NFC',
   },
   laptops: {
@@ -177,6 +180,7 @@ export const BRANDS: Record<string, string> = {
   cmf: 'CMF by Nothing',
   realme: 'realme',
   apple: 'Apple',
+  google: 'Google',
   boat: 'boAt',
   noise: 'Noise',
   sony: 'Sony',

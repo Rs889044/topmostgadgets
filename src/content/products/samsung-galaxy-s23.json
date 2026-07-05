@@ -1,0 +1,37 @@
+{
+  "name": "Samsung Galaxy S23",
+  "category": "mobiles",
+  "brand": "samsung",
+  "modelYear": 2023,
+  "status": "current",
+  "lastUpdated": "2026-07-04",
+  "specs": {
+    "Display": "6.1-inch FHD+ Dynamic AMOLED 2X, 120Hz",
+    "Processor": "Snapdragon 8 Gen 2 for Galaxy",
+    "RAM / Storage": "8GB with 128GB/256GB",
+    "Rear camera": "50MP main + 12MP ultrawide + 10MP 3x telephoto",
+    "Front camera": "12MP",
+    "Battery": "3,900mAh",
+    "Charging": "25W wired, 15W wireless",
+    "Build": "Armor aluminium, IP68",
+    "Software": "Long update support with Galaxy AI features"
+  },
+  "keySpecChips": ["Compact flagship", "3x telephoto", "Snapdragon 8 Gen 2"],
+  "pros": [
+    "Compact, pocketable flagship with a premium build",
+    "Reliable triple camera with real 3x telephoto",
+    "Smooth 120Hz AMOLED and IP68",
+    "Frequently discounted now, making it strong value"
+  ],
+  "cons": [
+    "Small 3,900mAh battery",
+    "25W charging is slow",
+    "Superseded by the S24 — check the price gap"
+  ],
+  "whoFor": "Buyers who want a small, premium Android flagship with telephoto and a great screen, ideally at a post-launch discount.",
+  "whoNot": "Heavy users needing big battery life or the very latest chip and AI features — the S24 improves both.",
+  "editorialScore": 8.2,
+  "priceBand": "flagship",
+  "useCases": ["office", "creators"],
+  "features": ["amoled", "120hz", "ois", "telephoto", "wireless-charging", "ip68", "nfc"]
+}

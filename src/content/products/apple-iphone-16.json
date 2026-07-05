@@ -1,0 +1,37 @@
+{
+  "name": "Apple iPhone 16",
+  "category": "mobiles",
+  "brand": "apple",
+  "modelYear": 2024,
+  "status": "current",
+  "lastUpdated": "2026-07-04",
+  "specs": {
+    "Display": "6.1-inch Super Retina XDR OLED, 60Hz",
+    "Processor": "Apple A18",
+    "RAM / Storage": "8GB with 128GB/256GB/512GB",
+    "Rear camera": "48MP Fusion main + 12MP ultrawide",
+    "Front camera": "12MP TrueDepth",
+    "Battery": "Up to 22 hours video playback (Apple figure)",
+    "Charging": "Up to 20W wired, 25W MagSafe wireless",
+    "Software": "iOS with Apple Intelligence; long update support",
+    "Extras": "Camera Control button, Action button, IP68"
+  },
+  "keySpecChips": ["A18 chip", "48MP camera", "iOS"],
+  "pros": [
+    "A18 is far quicker than any Android chip in this class and ages well",
+    "Longest software support of any phone here — years of iOS updates",
+    "Excellent, consistent 48MP camera with great video",
+    "Strong resale value and IP68 durability"
+  ],
+  "cons": [
+    "Display is stuck at 60Hz while cheaper Androids offer 120Hz",
+    "Slow 20W wired charging",
+    "128GB base with no expandable storage"
+  ],
+  "whoFor": "Buyers who want the longest-lasting phone with the best chip, camera consistency and resale value, and who live in or want to join Apple's ecosystem.",
+  "whoNot": "Anyone who wants a high-refresh screen, fast charging or the most specs per rupee — Android flagships deliver more hardware for the money.",
+  "editorialScore": 8.7,
+  "priceBand": "flagship",
+  "useCases": ["creators", "office"],
+  "features": ["amoled", "ois", "wireless-charging", "ip68", "nfc"]
+}

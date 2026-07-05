@@ -52,6 +52,7 @@ const FEATURE_COMBOS: Partial<Record<CategorySlug, Record<string, { prefix: stri
     amoled: { prefix: 'amoled', label: 'AMOLED' },
     '120hz': { prefix: '120hz', label: '120Hz' },
     '6000mah': { prefix: '6000mah-battery', label: '6000mAh Battery' },
+    telephoto: { prefix: 'telephoto-camera', label: 'Telephoto Camera' },
   },
   earbuds: {
     anc: { prefix: 'anc', label: 'ANC' },

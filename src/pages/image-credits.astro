@@ -1,0 +1,47 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+
+const products = await getCollection('products');
+const credited = products
+  .filter((p) => {
+    const l = p.data.image?.license;
+    return l === 'cc-by' || l === 'cc-by-sa';
+  })
+  .sort((a, b) => a.data.name.localeCompare(b.data.name));
+---
+
+<BaseLayout
+  title="Image Credits — Topmost Gadgets"
+  description="Attribution for Creative Commons product images used on Topmost Gadgets, with author credit and license links as required."
+  noindex
+>
+  <Breadcrumbs items={[{ name: 'Image credits' }]} />
+  <article class="prose-basic mx-auto px-4 py-10">
+    <h1 class="text-3xl font-bold tracking-tight">Image credits</h1>
+    <p>
+      Many product images on this site are manufacturer press images. Where we use images
+      published under a Creative Commons licence (via Wikimedia Commons), we credit the
+      author and link the licence below, as those licences require. Images are used
+      unmodified except for resizing and format conversion.
+    </p>
+    {
+      credited.length === 0 ? (
+        <p>No Creative Commons images are currently in use.</p>
+      ) : (
+        <ul>
+          {credited.map((p) => (
+            <li>
+              <a href={`/product/${p.id}/`}>{p.data.name}</a> — image by {p.data.image!.attribution},{' '}
+              <a href={p.data.image!.licenseUrl} rel="nofollow noopener" target="_blank">
+                {p.data.image!.license === 'cc-by-sa' ? 'CC BY-SA' : 'CC BY'}
+              </a>{' '}
+              (<a href={p.data.image!.imageSource} rel="nofollow noopener" target="_blank">source</a>)
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </article>
+</BaseLayout>

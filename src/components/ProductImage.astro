@@ -1,24 +1,56 @@
 ---
 /**
- * Product image with a reserved-space placeholder (CLS 0) until manufacturer press
- * images are sourced (DATA-MODEL amendment). Renders the real image when present.
+ * Product image with a reserved-space placeholder (CLS 0) until an image is sourced
+ * (DATA-MODEL amendment). When present, a local asset is optimized via Astro <Image>
+ * (WebP, explicit dimensions); if the asset can't be resolved, we fall back to the
+ * placeholder rather than break the build. CC attribution credit renders when required.
  */
+import { Image } from 'astro:assets';
+import { resolveProductImage } from '../lib/product-images';
+
+interface ImageData {
+  src: string;
+  alt: string;
+  license?: string;
+  attribution?: string;
+  licenseUrl?: string;
+}
 interface Props {
   name: string;
-  image?: { src: string; alt: string } | undefined;
+  image?: ImageData | undefined;
   class?: string;
+  showCredit?: boolean;
 }
-const { name, image, class: cls = '' } = Astro.props;
+const { name, image, class: cls = '', showCredit = false } = Astro.props;
+const asset = resolveProductImage(image?.src);
 const initials = name
   .split(/\s+/)
   .slice(0, 2)
   .map((w) => w.charAt(0).toUpperCase())
   .join('');
+const needsCredit =
+  image && (image.license === 'cc-by' || image.license === 'cc-by-sa') && image.attribution;
 ---
 
 {
-  image ? (
-    <img src={image.src} alt={image.alt} width="640" height="480" loading="lazy" class={`aspect-[4/3] w-full rounded-lg object-contain bg-surface ${cls}`} />
+  asset && image ? (
+    <figure class="m-0">
+      <Image
+        src={asset}
+        alt={image.alt}
+        widths={[240, 480, 640]}
+        sizes="(min-width: 640px) 288px, 60vw"
+        class={`aspect-[4/3] w-full rounded-lg bg-surface object-contain ${cls}`}
+      />
+      {showCredit && needsCredit && (
+        <figcaption class="mt-1 text-[0.65rem] leading-tight text-ink-muted/70">
+          Image: {image.attribution},{' '}
+          <a href={image.licenseUrl} rel="nofollow noopener" target="_blank" class="underline">
+            {image.license === 'cc-by-sa' ? 'CC BY-SA' : 'CC BY'}
+          </a>
+        </figcaption>
+      )}
+    </figure>
   ) : (
     <div
       class={`flex aspect-[4/3] w-full items-center justify-center rounded-lg bg-accent-soft ${cls}`}

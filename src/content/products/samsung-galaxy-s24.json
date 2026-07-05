@@ -1,0 +1,37 @@
+{
+  "name": "Samsung Galaxy S24",
+  "category": "mobiles",
+  "brand": "samsung",
+  "modelYear": 2024,
+  "status": "current",
+  "lastUpdated": "2026-07-04",
+  "specs": {
+    "Display": "6.2-inch FHD+ Dynamic AMOLED 2X, 120Hz",
+    "Processor": "Samsung Exynos 2400 (India)",
+    "RAM / Storage": "8GB with 128GB/256GB",
+    "Rear camera": "50MP main + 12MP ultrawide + 10MP 3x telephoto",
+    "Front camera": "12MP",
+    "Battery": "4,000mAh",
+    "Charging": "25W wired, 15W wireless",
+    "Build": "Armor aluminium, IP68",
+    "Extras": "7 years of OS + security updates; Galaxy AI"
+  },
+  "keySpecChips": ["Compact flagship", "3x telephoto", "7 OS updates"],
+  "pros": [
+    "One of the few genuinely compact Android flagships",
+    "Real 3x telephoto plus Samsung's polished cameras",
+    "Bright 120Hz AMOLED and IP68 build",
+    "Class-leading 7 years of updates"
+  ],
+  "cons": [
+    "Small 4,000mAh battery limits heavy-day endurance",
+    "25W charging is slow for a flagship",
+    "Exynos India variant runs a touch warmer than the Snapdragon model"
+  ],
+  "whoFor": "Buyers who want a premium, compact Android phone with flagship cameras and the longest update support, and prefer a pocketable size over a big screen.",
+  "whoNot": "Heavy users who need big-battery endurance or fast charging — larger flagships serve them better.",
+  "editorialScore": 8.5,
+  "priceBand": "flagship",
+  "useCases": ["office", "creators"],
+  "features": ["amoled", "120hz", "ois", "telephoto", "wireless-charging", "ip68", "nfc"]
+}

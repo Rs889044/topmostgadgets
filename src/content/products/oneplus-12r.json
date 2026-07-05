@@ -1,0 +1,37 @@
+{
+  "name": "OnePlus 12R",
+  "category": "mobiles",
+  "brand": "oneplus",
+  "modelYear": 2024,
+  "status": "current",
+  "lastUpdated": "2026-07-04",
+  "specs": {
+    "Display": "6.78-inch 1.5K LTPO AMOLED, 120Hz, up to 4500 nits peak",
+    "Processor": "Snapdragon 8 Gen 2",
+    "RAM / Storage": "8GB/16GB with 128GB/256GB",
+    "Rear camera": "50MP main with OIS + 8MP ultrawide + 2MP macro",
+    "Front camera": "16MP",
+    "Battery": "5,500mAh",
+    "Charging": "100W wired",
+    "Build": "IP64",
+    "Software": "3 OS + 4 years of security updates"
+  },
+  "keySpecChips": ["100W charging", "5500mAh", "Snapdragon 8 Gen 2"],
+  "pros": [
+    "Flagship-grade Snapdragon 8 Gen 2 performance under ₹45,000",
+    "Huge 5,500mAh battery with blistering 100W charging",
+    "Excellent bright LTPO AMOLED display",
+    "Premium in-hand feel for the price"
+  ],
+  "cons": [
+    "Ultrawide and macro cameras are weak",
+    "No wireless charging; IP64 only",
+    "No telephoto lens"
+  ],
+  "whoFor": "Performance-and-battery buyers who want near-flagship speed, a superb screen and the fastest charging at an upper-mid price.",
+  "whoNot": "Camera-versatility seekers — the secondary cameras and lack of zoom are clear compromises.",
+  "editorialScore": 8.3,
+  "priceBand": "flagship",
+  "useCases": ["gaming", "students"],
+  "features": ["amoled", "120hz", "ois", "nfc"]
+}

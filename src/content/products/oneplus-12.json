@@ -1,0 +1,37 @@
+{
+  "name": "OnePlus 12",
+  "category": "mobiles",
+  "brand": "oneplus",
+  "modelYear": 2024,
+  "status": "current",
+  "lastUpdated": "2026-07-04",
+  "specs": {
+    "Display": "6.82-inch QHD+ LTPO AMOLED, 120Hz, up to 4500 nits peak",
+    "Processor": "Snapdragon 8 Gen 3",
+    "RAM / Storage": "12GB/16GB with 256GB/512GB",
+    "Rear camera": "50MP main with OIS + 48MP ultrawide + 64MP 3x periscope",
+    "Front camera": "32MP",
+    "Battery": "5,400mAh",
+    "Charging": "100W wired, 50W wireless",
+    "Build": "IP65",
+    "Software": "4 OS + 5 years of security updates"
+  },
+  "keySpecChips": ["100W charging", "3x periscope", "5400mAh"],
+  "pros": [
+    "Flagship Snapdragon 8 Gen 3 performance at a lower price than rivals",
+    "Superb 100W wired and 50W wireless charging with a big 5,400mAh battery",
+    "Bright QHD+ LTPO display and a genuine periscope zoom",
+    "Excellent value for a full flagship spec sheet"
+  ],
+  "cons": [
+    "IP65 rating is less water-resistant than rivals' IP68",
+    "Software support trails Samsung and Google's 7 years",
+    "Selfie camera is average for the price"
+  ],
+  "whoFor": "Value-minded flagship buyers who want top performance, the fastest charging and a periscope zoom without paying iPhone/Galaxy Ultra prices.",
+  "whoNot": "Buyers who prioritise the longest software support or full IP68 submersion resistance.",
+  "editorialScore": 8.6,
+  "priceBand": "flagship",
+  "useCases": ["gaming", "creators"],
+  "features": ["amoled", "120hz", "ois", "telephoto", "wireless-charging", "nfc"]
+}

@@ -1,0 +1,37 @@
+{
+  "name": "Apple iPhone 16 Pro",
+  "category": "mobiles",
+  "brand": "apple",
+  "modelYear": 2024,
+  "status": "current",
+  "lastUpdated": "2026-07-04",
+  "specs": {
+    "Display": "6.3-inch Super Retina XDR OLED, 120Hz ProMotion, always-on",
+    "Processor": "Apple A18 Pro",
+    "RAM / Storage": "8GB with 128GB/256GB/512GB/1TB",
+    "Rear camera": "48MP main + 48MP ultrawide + 12MP 5x telephoto",
+    "Front camera": "12MP TrueDepth",
+    "Battery": "Up to 27 hours video playback (Apple figure)",
+    "Charging": "Up to 20W wired, 25W MagSafe wireless",
+    "Build": "Titanium frame, IP68",
+    "Software": "iOS with Apple Intelligence; long update support"
+  },
+  "keySpecChips": ["A18 Pro", "5x telephoto", "120Hz ProMotion"],
+  "pros": [
+    "Class-leading performance and pro-grade video (4K 120fps, ProRes)",
+    "Versatile triple camera with a genuine 5x telephoto",
+    "Gorgeous 120Hz LTPO display with always-on",
+    "Titanium build, IP68 and the longest software support here"
+  ],
+  "cons": [
+    "Expensive, especially at higher storage tiers",
+    "Charging speeds lag behind Android flagships",
+    "Heavier than the standard iPhone 16"
+  ],
+  "whoFor": "Power users, mobile photographers and video creators who want the best all-round flagship and the longest support, and don't mind paying for it.",
+  "whoNot": "Value-focused buyers who'd rather have faster charging, more RAM/storage per rupee and a periscope zoom from an Android flagship.",
+  "editorialScore": 9.1,
+  "priceBand": "flagship",
+  "useCases": ["creators", "office"],
+  "features": ["amoled", "120hz", "ois", "telephoto", "wireless-charging", "ip68", "nfc"]
+}

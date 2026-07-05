@@ -15,7 +15,11 @@
     "Charging": "33W fast charging (no charger in box)",
     "Design": "Swappable back covers with accessory mounting point"
   },
-  "keySpecChips": ["Dimensity 7300", "AMOLED 120Hz", "Swappable covers"],
+  "keySpecChips": [
+    "Dimensity 7300",
+    "AMOLED 120Hz",
+    "Swappable covers"
+  ],
   "pros": [
     "Dimensity 7300 is the strongest performer at its launch price",
     "Clean, fluid Nothing OS with useful customisation",
@@ -32,6 +36,21 @@
   "whoNot": "Anyone who uses NFC payments or wants a versatile camera system — both are missing here.",
   "editorialScore": 7.7,
   "priceBand": "under-20000",
-  "useCases": ["students", "gaming"],
-  "features": ["5g", "amoled", "120hz"]
+  "useCases": [
+    "students",
+    "gaming"
+  ],
+  "features": [
+    "5g",
+    "amoled",
+    "120hz"
+  ],
+  "image": {
+    "src": "~/assets/products/cmf-phone-1.jpg",
+    "alt": "CMF Phone 1 product image",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:CMF_phone_1_back_cover.jpg",
+    "license": "cc-by-sa",
+    "attribution": "Saketh938",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
 }

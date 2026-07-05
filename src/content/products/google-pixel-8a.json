@@ -1,0 +1,37 @@
+{
+  "name": "Google Pixel 8a",
+  "category": "mobiles",
+  "brand": "google",
+  "modelYear": 2024,
+  "status": "current",
+  "lastUpdated": "2026-07-04",
+  "specs": {
+    "Display": "6.1-inch OLED, 120Hz",
+    "Processor": "Google Tensor G3",
+    "RAM / Storage": "8GB with 128GB/256GB",
+    "Rear camera": "64MP main with OIS + 13MP ultrawide",
+    "Front camera": "13MP",
+    "Battery": "4,492mAh",
+    "Charging": "18W wired, wireless charging",
+    "Build": "IP67",
+    "Software": "7 years of OS, security and feature-drop updates"
+  },
+  "keySpecChips": ["Pixel camera", "7 OS updates", "Tensor G3"],
+  "pros": [
+    "Best-in-class computational photography for the price",
+    "Class-leading 7 years of updates on a mid-priced phone",
+    "Clean Pixel software with genuinely useful AI features",
+    "Compact size with wireless charging and IP67"
+  ],
+  "cons": [
+    "Tensor G3 runs warm and isn't a gaming powerhouse",
+    "Slow 18W charging",
+    "Bezels are chunky next to rivals"
+  ],
+  "whoFor": "Photography-first buyers who want Pixel camera magic, clean software and the longest updates without paying flagship money.",
+  "whoNot": "Gamers and charging-speed seekers; the Tensor chip and 18W charging are the weak links versus similarly priced rivals.",
+  "editorialScore": 8.4,
+  "priceBand": "flagship",
+  "useCases": ["creators", "students"],
+  "features": ["amoled", "120hz", "ois", "wireless-charging", "nfc"]
+}
